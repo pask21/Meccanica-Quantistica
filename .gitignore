@@ -4,6 +4,9 @@ build/*
 # tiene il pdf
 !build/MQ.pdf
 
+# tiene le immagini
+!build/figure
+
 # File temporanei
 *.aux
 *.log

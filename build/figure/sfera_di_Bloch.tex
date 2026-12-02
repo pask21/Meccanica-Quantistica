@@ -1,0 +1,118 @@
+% =====================================================================
+%  Sfera di Bloch in assonometria obliqua (cavaliera)
+%  z verticale, y orizzontale, x sulla bisettrice del I/III quadrante
+%  (|+> verso chi guarda, in basso a sinistra; |-> dietro, in alto a destra).
+%  Richiede solo il pacchetto tikz nel preambolo: colori, sfumatura e
+%  \ket (se non gia' definito) sono dichiarati localmente qui sotto.
+% =====================================================================
+\begin{figure}[htbp]
+\centering
+% ---- definizioni locali (valgono solo dentro questa figura) ----------
+\providecommand{\ket}[1]{\mathopen{|}#1\rangle}
+\definecolor{blochZ}{RGB}{213,94,0}    % |0>,  |1>
+\definecolor{blochX}{RGB}{0,114,178}   % |+>,  |->
+\definecolor{blochY}{RGB}{0,140,100}   % |+i>, |-i>
+\pgfdeclareradialshading{blochball}{\pgfpoint{-12bp}{12bp}}{%
+  color(0bp)=(white); color(18bp)=(white);
+  color(62bp)=(blochX!13!white); color(100bp)=(blochX!22!white)}
+% ----------------------------------------------------------------------
+\begin{tikzpicture}[line cap=round, line join=round,
+    vec/.style={-stealth, line width=1.1pt},
+    ax/.style={-stealth, gray!70, line width=0.5pt},
+    lbl/.style={inner sep=1.5pt}]
+
+  % ======================= PARAMETRI ==================================
+  \def\bR{2.4}     % raggio della sfera [cm]
+  \def\bTh{225}    % direzione nel foglio del semiasse x>0 [gradi]
+  \def\bC{0.5}     % coefficiente di riduzione lungo x
+
+  % ================= GRANDEZZE DERIVATE (non toccare) ==================
+  % Proiezione: (x,y,z) -> x c(cos th, sin th) + y (1,0) + z (0,1).
+  % Direzione di vista d = (1, -c cos th, -c sin th): p visibile se p.d > 0.
+  \pgfmathsetmacro\bkE{\bC*cos(\bTh)}
+  \pgfmathsetmacro\bkM{\bC*sin(\bTh)}
+  \pgfmathsetmacro\bEa{-90-atan(\bkE)}  \pgfmathsetmacro\bEb{90-atan(\bkE)}
+  \pgfmathsetmacro\bEc{270-atan(\bkE)}
+  \pgfmathsetmacro\bMa{-90-atan(\bkM)}  \pgfmathsetmacro\bMb{90-atan(\bkM)}
+  \pgfmathsetmacro\bMc{270-atan(\bkM)}
+  % contorno apparente: ellisse di semiassi sqrt(1+c^2) (lungo th) e 1
+  \pgfmathsetmacro\bA{sqrt(1+\bC*\bC)}
+  \pgfmathsetmacro\bXend{(\bA+0.32)/\bC}
+  \pgfmathsetmacro\bxu{\bC*cos(\bTh)}   % immagine del versore e_x
+  \pgfmathsetmacro\bxv{\bC*sin(\bTh)}
+  \pgfmathsetmacro\bm{cos(\bTh)>0 ? 1 : -1}
+
+  % ======================= CONTORNO ===================================
+  \begin{scope}[scale=\bR]
+    \path[shading=blochball, shade]
+      plot[domain=0:360, samples=160, smooth cycle, variable=\t]
+      ({\bA*cos(\t)*cos(\bTh)-sin(\t)*sin(\bTh)},
+       {\bA*cos(\t)*sin(\bTh)+sin(\t)*cos(\bTh)});
+    \draw[line width=0.8pt]
+      plot[domain=0:360, samples=160, smooth cycle, variable=\t]
+      ({\bA*cos(\t)*cos(\bTh)-sin(\t)*sin(\bTh)},
+       {\bA*cos(\t)*sin(\bTh)+sin(\t)*cos(\bTh)});
+  \end{scope}
+
+  % =================== PARTE TRIDIMENSIONALE ===========================
+  \begin{scope}[scale=\bR,
+      x={(\bxu cm,\bxv cm)}, y={(1cm,0cm)}, z={(0cm,1cm)}]
+
+    % meridiano xz: continuo davanti, tratteggiato dietro
+    \draw[gray!60, line width=0.4pt]
+      plot[domain=\bMa:\bMb, samples=100, smooth, variable=\t]
+      ({cos(\t)}, 0, {sin(\t)});
+    \draw[gray!60, line width=0.4pt, dash pattern=on 2pt off 1.6pt]
+      plot[domain=\bMb:\bMc, samples=100, smooth, variable=\t]
+      ({cos(\t)}, 0, {sin(\t)});
+    % equatore (piano xy)
+    \draw[line width=0.6pt]
+      plot[domain=\bEa:\bEb, samples=120, smooth, variable=\t]
+      ({cos(\t)}, {sin(\t)}, 0);
+    \draw[line width=0.6pt, dash pattern=on 2.5pt off 2pt]
+      plot[domain=\bEb:\bEc, samples=120, smooth, variable=\t]
+      ({cos(\t)}, {sin(\t)}, 0);
+
+    % punti notevoli
+    \coordinate (O)  at (0,0,0);
+    \coordinate (Z0) at (0,0, 1);   \coordinate (Z1) at (0,0,-1);
+    \coordinate (Xp) at ( 1,0,0);   \coordinate (Xm) at (-1,0,0);
+    \coordinate (Yp) at (0, 1,0);   \coordinate (Ym) at (0,-1,0);
+
+    % prolungamenti dei semiassi positivi
+    \draw[ax] (Xp) -- (\bXend,0,0)
+      node[anchor=\bTh+180, inner sep=2pt, gray!80!black] {$x$};
+    \draw[ax] (Yp) -- (0,1.42,0)
+      node[anchor=west, inner sep=2pt, gray!80!black] {$y$};
+    \draw[ax] (Z0) -- (0,0,1.42)
+      node[anchor=south, inner sep=2pt, gray!80!black] {$z$};
+
+    % vettori di Bloch
+    \draw[vec, blochX] (O) -- (Xm);
+    \draw[vec, blochY] (O) -- (Ym);
+    \draw[vec, blochY] (O) -- (Yp);
+    \draw[vec, blochZ] (O) -- (Z1);
+    \draw[vec, blochZ] (O) -- (Z0);
+    \draw[vec, blochX] (O) -- (Xp);
+    \fill (O) circle[radius=0.025];
+  \end{scope}
+
+  % ======================== ETICHETTE ==================================
+  % ogni etichetta sta in direzione \ph... rispetto alla punta del vettore
+  \pgfmathsetmacro\phZa{90-50*\bm}
+  \pgfmathsetmacro\phPi{35*\bm}
+  \pgfmathsetmacro\phMi{180+35*\bm}
+  \pgfmathsetmacro\phXp{\bTh-90*\bm}
+  \pgfmathsetmacro\phXm{\bTh+180}
+  \node[lbl, blochZ, anchor=\phZa+180, shift={(\phZa:7pt)}] at (Z0) {$\ket{0}$};
+  \node[lbl, blochZ, anchor=north, shift={(0,-5pt)}]         at (Z1) {$\ket{1}$};
+  \node[lbl, blochY, anchor=\phPi+180, shift={(\phPi:9pt)}] at (Yp) {$\ket{+i}$};
+  \node[lbl, blochY, anchor=\phMi+180, shift={(\phMi:8pt)}] at (Ym) {$\ket{-i}$};
+  \node[lbl, blochX, anchor=\phXp+180, shift={(\phXp:3pt)}] at (Xp) {$\ket{+}$};
+  \node[lbl, blochX, anchor=\phXm+180, shift={(\phXm:3pt)}] at (Xm) {$\ket{-}$};
+\end{tikzpicture}
+\caption{Sfera di Bloch con i vettori degli autostati di $\sigma_z$ ($\ket{0},\ket{1}$),
+  di $\sigma_x$ ($\ket{\pm}$) e di $\sigma_y$ ($\ket{\pm i}$). Le parti tratteggiate
+  dell'equatore e del meridiano $xz$ sono nascoste dalla sfera.}
+\label{fig:sfera-bloch}
+\end{figure}

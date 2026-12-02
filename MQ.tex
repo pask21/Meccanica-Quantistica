@@ -3,6 +3,7 @@
 \input{preambolo_MQ.tex}
 
 \begin{document}
+
 \frontmatter
 \maketitle
 \tableofcontents
@@ -1444,6 +1445,49 @@ e quindi le deviazioni standard delle distribuzioni di due componenti diverse de
 e lo stesso vale per le componenti dello Spin. Per quanto riguarda quest'ultimo, è il motivo per cui l'esperimento di Stern-Gerlach fornisce 
 i risultati contro intuitivi che abbiamo discusso.
 
+\section{Integrale sui cammini}
+
+In questa sezione vedremo una diversa formulazione della meccanica quantistica nota come \textit{integrale sui cammini} o \textit{path integral}, 
+introdotta per la prima volta da Richard Feynman nel 1948. Essendo una formulazione alternativa, il suo obiettivo primario è quello di sostituire la 
+dinamica, ma non l'interpretazione della teoria che rimane sempre quella di Copenaghen, benché da questa formulazione siano poi giunte anche delle 
+diverse interpretazioni.
+
+Partiamo dall'equazione di Schrödinger $ i \hbar\, \partial_t \k{\psi(t)} = H \k{\psi(t)} $ che ha come soluzione 
+\begin{align*}
+  \k{\psi(t)} = e^{- i H (t - t_0)/ \hbar} \k{\psi(t_0)} = U(t,t_0) \k{\psi(t_0)} \; , 
+\end{align*}
+il problema che vogliamo studiare è quello di ricavare una forma analitica per gli elementi di matrice dell'operatore di evoluzione 
+temporale $ U(t,t_0) $. Per farlo passiamo alla rappresentazione in coordinate:
+\begin{align*}
+  \psi(x,t) &= \bk{x | \psi(t) } = \b{x} U(t,t_0) \k{\psi(t_0)} = \b{x} U(t,t_0) \int_{-\infty}^{+\infty} \k{y} \b{y} \,dy \k{\psi(t_0)} 
+  \\
+  &= \int_{-\infty}^{+\infty} \b{x} U(t,t_0) \k{y} \psi(y, t_0) \, dy \coloneq \int_{-\infty}^{+\infty} G(x,t; y,t_0) \psi(y, t_0) \, dy
+\end{align*}
+dove abbiamo definito con $ G(x,t; y,t_0) $ il \textit{propagatore}. Questa quantità ha anche una interpretazione fisica chiara, infatti la 
+probabilità di trovare una particella in $ (x,t) $ che partiva da $ (y,t_0) $ è proporzionale a $ \abs{ G(x,t; y,t_0)}^2 $. È soltanto proporzionale 
+perché gli autostati della posizione non sono elementi dello spazio di Hilbert dato che non sono normalizzabili. Se conosciamo il propagatore 
+allora possiamo risolvere il problema e quindi conoscere lo stato evoluto, per ottenere una relazione che possiamo calcolare occorre dividere 
+l'evolutore come composizione di varie evoluzioni:
+\begin{align*}
+  U(t = t_N, t_0) = U(t_N, t_{N - 1}) U(t_{N-1}, t_{N - 2}) \ldots U(t_1, t_0)
+\end{align*} 
+con $ t_N > t_{N-1} > \ldots > t_0 $. Quindi invece di calcolare l'elemento di matrice di un unico propagatore possiamo calcolare gli elementi di matrice 
+di $ N $ propagatori inserendo altre $ N - 1 $ identità fra gli evolutori
+\begin{gather*}
+  G(x,t; x_0 ,t_0) = \b{x} \prod_{i = 1}^{N} U(t_i, t_{i - 1}) \k{x_0} 
+  \\
+  = \int \cdots \int \b{x} U(t_N, t_{N-1}) \k{x_N} \cdots \b{x_1} U(t_1, t_0) \k{x_0} \,dx_N \cdots dx_1
+  \\
+  = \int \cdots \int G(x_N, t_N; x_{N - 1}, t_{N - 1}) \cdots G(x_1, t_1; x_0, t_0)  \,dx_N \cdots dx_1
+  \\
+  = \int \cdots \int \prod_{i = 1}^N G(x_i, t_i;x_{i-1}, t_{i-1}) \, dx_i \; ,
+\end{gather*}
+da questa forma si vede che l'integrale sulle $ N $ variabili è equivalente alla somma su tutte le linee spezzate che collegano il punto iniziale 
+$(x_0,t_0)$ a quello finale $ (x,t) $ come rappresentato in figura \ref{fig: propagatore time-slicing}. 
+\input{build/figure/propagatore.tex}
+Se adesso passiamo al limite per 
+
+
 \chapter{Oscillatore armonico}
 
 L'oscillatore armonico presenta un operatore hamiltoniano formato dal termine cinetico e da un potenziale quadratico, cioè
@@ -2263,6 +2307,27 @@ aggiungendo la parte radiale possiamo esprimere ogni funzione in $ L^2(\R^3) $ c
   \quad \text{con} \quad R_{\l m}(r) = \int_\Omega {Y_\l^m}^* \, \psi \,d\Omega
 \end{align*}
 dove la parte radiale si ottiene tramite prodotto scalare (dello spazio $ L^2(S^2) $) con l'armonica corrispondente.
+
+\section{Spin}
+
+
+\section{Composizione di momenti angolari}
+
+\section{Teorema di Wigner-Echart}
+
+\begin{align*}
+  \v{R}(\alpha \beta \gamma)\, T_q^{(k)}\, \v{R}^{-1}(\alpha \beta \gamma) = \sum_{q'} D_{q',q}^{(k)} T_{q'}^{(k)}
+\end{align*}
+dove in base al valore di $ k $ possiamo riconoscere alcuni oggetti noti, ad esempio per $ k = 0 $ abbiamo gli scalari che trasformano come 
+\begin{align*}
+  \v{R}(\alpha \beta \gamma)\, S \, \v{R}^{-1}(\alpha \beta \gamma) = S \; ,
+\end{align*}
+mentre per $ k = 1 $ si hanno i vettori che trasformano come
+\begin{align*}
+  \v{R}(\alpha \beta \gamma)\, V_q \, \v{R}^{-1}(\alpha \beta \gamma) = 
+\end{align*}
+
+
 
 \chapter{Potenziale radiale}
 

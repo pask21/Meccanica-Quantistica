@@ -1,0 +1,55 @@
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1.2cm, y=1cm]
+    % altezza del riquadro (da x_0 a x) e numero di intervalli mostrati
+    \def\H{4}
+    \def\M{8}
+
+    % riquadro e linee verticali della discretizzazione t_k = t_0 + k\varepsilon
+    \foreach \k in {1,...,7}
+      \draw[gray!60] (\k,0) -- (\k,\H);
+    \draw[thick] (0,0) rectangle (\M,\H);
+
+    % passo temporale \varepsilon
+    \draw[<->] (4,\H+0.3) -- (5,\H+0.3) node[midway, above] {$\varepsilon$};
+
+    % etichette dei tempi
+    \node[below] at (0,0) {$t_0$};
+    \node[below] at (1,0) {$t_1$};
+    \node[below] at (2.5,0) {$\cdots$};
+    \node[below] at (4,0) {$t_{i-1}$};
+    \node[below] at (5,0) {$t_i$};
+    \node[below] at (6,0) {$\cdots$};
+    \node[below] at (7,0) {$t_{N-1}$};
+    \node[below] at (\M,0) {$t_N \equiv t$};
+
+    % etichette delle posizioni estreme
+    \node[left] at (0,0)  {$x_0$};
+    \node[left] at (0,\H) {$x_N \equiv x$};
+
+    % primo cammino (spezzata)
+    \draw[very thick, black, line join=round] (0,0)
+      \foreach \y [count=\k] in {2.0,2.8,1.75,1.5,2.25,2.0,2.5,\H} { -- (\k,\y) };
+    \foreach \y [count=\k] in {2.0,2.8,1.75,1.5,2.25,2.0,2.5}
+      \fill[black] (\k,\y) circle (1.6pt);
+
+    % secondo cammino (spezzata)
+    \draw[very thick, gray!60!black, line join=round] (0,0)
+      \foreach \y [count=\k] in {1.0,1.25,2.5,1.75,1.75,1.0,3.25,\H} { -- (\k,\y) };
+    \foreach \y [count=\k] in {1.0,1.25,2.5,1.75,1.75,1.0,3.25}
+      \fill[gray!60!black] (\k,\y) circle (1.6pt);
+
+    % estremi fissati
+    \fill (0,0) circle (2.2pt);
+    \fill (\M,\H) circle (2.2pt);
+
+    % una posizione intermedia generica
+    \node[above right, inner sep=2pt] at (5,2.25) {$x_i$};
+  \end{tikzpicture}
+  \caption{Discretizzazione temporale del propagatore: l'intervallo $[t_0,t]$ è
+    diviso in $N$ passi di ampiezza $\varepsilon$. Ogni cammino è una spezzata
+    con estremi fissati $(t_0,x_0)$ e $(t_N,x_N)=(t,x)$; il propagatore si ottiene
+    integrando sulle posizioni intermedie $x_1,\dots,x_{N-1}$ e passando al limite
+    $N\to\infty$.}
+  \label{fig: propagatore time-slicing}
+\end{figure}
