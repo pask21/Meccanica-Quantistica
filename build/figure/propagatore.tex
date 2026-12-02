@@ -11,7 +11,7 @@
     \draw[thick] (0,0) rectangle (\M,\H);
 
     % passo temporale \varepsilon
-    \draw[<->] (4,\H+0.3) -- (5,\H+0.3) node[midway, above] {$\varepsilon$};
+    \draw[<->] (4,\H+0.3) -- (5,\H+0.3) node[midway, above] {$\hbar \varepsilon$};
 
     % etichette dei tempi
     \node[below] at (0,0) {$t_0$};
@@ -47,9 +47,6 @@
     \node[above right, inner sep=2pt] at (5,2.25) {$x_i$};
   \end{tikzpicture}
   \caption{Discretizzazione temporale del propagatore: l'intervallo $[t_0,t]$ è
-    diviso in $N$ passi di ampiezza $\varepsilon$. Ogni cammino è una spezzata
-    con estremi fissati $(t_0,x_0)$ e $(t_N,x_N)=(t,x)$; il propagatore si ottiene
-    integrando sulle posizioni intermedie $x_1,\dots,x_{N-1}$ e passando al limite
-    $N\to\infty$.}
+    diviso in $N$ passi di ampiezza $\hbar \varepsilon$.}
   \label{fig: propagatore time-slicing}
 \end{figure}

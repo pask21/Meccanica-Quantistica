@@ -1485,7 +1485,74 @@ di $ N $ propagatori inserendo altre $ N - 1 $ identità fra gli evolutori
 da questa forma si vede che l'integrale sulle $ N $ variabili è equivalente alla somma su tutte le linee spezzate che collegano il punto iniziale 
 $(x_0,t_0)$ a quello finale $ (x,t) $ come rappresentato in figura \ref{fig: propagatore time-slicing}. 
 \input{build/figure/propagatore.tex}
-Se adesso passiamo al limite per 
+Se adesso passiamo al limite per $ N \to \infty $ il $ \Delta t = \hbar \eps \to 0 $ e il propagatore diventa un integrale su tutti i possibili cammini 
+(anche quelli non differenziabili) che connettono il punto iniziale a quello finale. Su questo dobbiamo fare un appunto: dato che la nostra trattazione è 
+non relativistica possiamo fare questo integrale su tutti i cammini, ma questo viola completamente la relatività speciale dato che se per esempio 
+prendiamo un cammino si allontana abbastanza da $ x $, allora per arrivare nel punto finale in tempo la particella dovrebbe compiere un moto superluminale.
+
+Sviluppiamo uno di questi propagatori, per farlo notiamo che nell'hamiltoniana $ H = T + V $ generalmente $ T $ e $ V $ non commutano per cui 
+\begin{align*}
+  e^{\eps (T + V)} \neq e^{\eps T} e^{\eps V}
+\end{align*}
+e infatti il prodotto degli esponenziali si sviluppa tramite la \textit{formula Baker-Campbell-Hausdorff} o \textit{formula BCH}. Questa formula 
+è una serie di commutatori annidati, che al secondo ordine (cioè se $ [T, [T,V]] = 0 $) diventa 
+\begin{align*}
+  e^{\eps (T + V)} = e^{\eps T} e^{\eps V} e^{ \textstyle - \frac\eps2 [T,V]}\; ,
+\end{align*}
+in generale se indichiamo con $ R $ l'errore che commettiamo (in senso di differenze operatoriali) allora per $ \eps $ abbastanza piccolo otteniamo 
+\begin{align*}
+  e^{\eps (T + V)} = e^{\eps T} e^{\eps V} e^{\eps R} =  e^{\eps T} e^{\eps V} \left( 1 + \eps R + o(\eps^2) \right) \simeq  e^{\eps T} e^{\eps V}\;.
+\end{align*}
+Posto $ \eps = \Delta t /\hbar $, un propagatore diventa 
+\begin{align*}
+  \b{x} e^{- i H \eps} \k{y} \simeq \b{x} e^{- i T \eps} e^{-i V \eps} \k{y} = \b{x} e^{- i T \eps} \k{y} e^{-i V(y) \eps}
+\end{align*}
+dove nell'ultimo passaggio abbiamo sfruttato che il potenziale $ V $ dipende dalla posizione per cui applicandolo a un suo autostato $ \k{y} $ si 
+ottiene l'esponenziale dell'operatore calcolato in quell'autostato (che è uno scalare). Per l'operatore cinetico $ T = P^2 /2m $ è conveniente passare 
+inserire una identità in termini degli autostati generalizzati dell'impulso, cioè
+\begin{gather*}
+  \b{x} e^{- i T \eps} \k{y} = \int \b{x} e^{- i T \eps} \k{p} \bk{p | y} \, dp =  \int \bk{x | p} \bk{p | y} e^{- i p^2 \eps / 2m} \, dp 
+  \\
+  = \frac1{2\pi \hbar} \int \exp\left[ i \frac{ (x - y) \, p}{\hbar} - i \frac{\eps \, p^2}{2m}  \right] \, dp
+\end{gather*}
+dove abbiamo usato i prodotti scalari fra autostati della posizione e dell'impulso. L'integrale che abbiamo ottenuto è un integrale gaussiano in $ p $, 
+di cui riportiamo una utile formula 
+\begin{align*}
+  \int_{-\infty}^{+\infty} e^{-a x^2 + b x}\, dx = \sqrt{\frac\pi{a}}\; e^{b^2 / 4 a}\;,
+\end{align*}
+grazie alla quale otteniamo 
+\begin{align*}
+  \b{x} e^{- i T \eps} \k{y} = \sqrt{\frac{m}{i\,2 \pi \hbar \Delta t}} \exp\left[ \frac{ i m (x - y)^2}{2\hbar \Delta t} \right]\;.
+\end{align*}
+Poniamo $ d\Gamma_N = \prod_k^N dx_k $ e $ C = \sqrt{\frac{m}{i\,2 \pi \hbar \Delta t}} $, allora il propagatore $ G(x,t; x_0,t_0) $ che avevamo 
+scomposto adesso diventa 
+\begin{align*}
+  G(x,t; x_0,t_0) &= \int \prod_{k = 1}^{N} G(x_k,t_k;x_{k-1},t_{k-1}) \,dx_k 
+  \\
+  &= C\int \exp\left[ \sum_{k = 1}^N \frac{ i m (x_k - x_{k -1})^2}{2\hbar \Delta t} - i \frac{\Delta t}{\hbar} V(x_k) \right] d\Gamma_N
+  \\
+  &= C \int \exp\left[ \frac{i}\hbar \sum_{k = 1}^N \frac{m}2 \left( \frac{x_k - x_{k-1}}{\Delta t} \right)^2 - V(x_k) \right] d\Gamma_N
+\end{align*}
+e prendendo il limite per $ N \to \infty $ che significa mandare $ \Delta t \to 0 $, la sommatoria si trasforma nel seguente integrale 
+\begin{gather*}
+  \frac{i}\hbar \sum_{k = 1}^N \frac{m}2 \left( \frac{x_k - x_{k-1}}{\Delta t} \right)^2 - V(x_k) \to 
+  \frac{i}\hbar \int_{t_0}^t \frac{m}2 \left( \frac{dx}{dt'} \right)^2 - V(x) \,dt' 
+  \\
+  = \frac{i}\hbar \int_{t_0}^t \L(x,\dot{x},t') \,dt' 
+  = \frac{i}{\hbar} S\left[ x(t) \right]
+\end{gather*}
+dove abbiamo riconosciuto la funzione lagrangiana $ \L(x,\dot{x},t') $ e il suo integrale lungo una traiettoria ovvero l'azione classica 
+$ S\left[ x(t) \right] $. Ricordiamo che l'azione $ S $ è un funzionale sullo spazio delle traiettorie, per cui in modo molto \textit{naïf} 
+costruiamo la misura sullo spazio delle traiettorie come il limite $ \lim_{N \to \infty} C d\Gamma_N = d\left[ x(t) \right] $ e quindi l'espressione 
+analitica che cercavamo per il propagatore si scrive nella forma elegante 
+\begin{align*}
+  G(x,t; x_0,t_0) = \int e^{ i S[x(t)] /\hbar } \,d[x(t)] \;.
+\end{align*}
+
+
+\section{Spazio delle fasi}
+
+
 
 
 \chapter{Oscillatore armonico}
@@ -2402,7 +2469,7 @@ dove noi siamo interessati agli stati legati per cui cerchiamo per $ E < 0 $.
 Adesso vogliamo scrivere questa equazione in unità naturali per cui 
 definiamo le seguenti grandezze:
 \begin{align*}
-  r_B &= \frac{\hbar}{\mu c \alpha} \simeq \SI{0.5}{\angstrom} \quad E_R = \frac12 \mu c^2 \alpha^2  \simeq \SI{13.6}{eV} 
+  r_B &= \frac{\hbar}{\mu c \alpha} \simeq \SI{0.5}{\text{Å}} \quad E_R = \frac12 \mu c^2 \alpha^2  \simeq \SI{13.6}{eV} 
   \\
   p_B &= \mu c \alpha =  \frac\hbar{r_B} \quad T_B = \frac\hbar{E_B} \simeq \SI{e-17}{s}
 \end{align*}
