@@ -1552,16 +1552,54 @@ analitica che cercavamo per il propagatore si scrive nella forma elegante
 
 \section{Spazio delle fasi}
 
+In questa sezione studieremo alcuni dei legami che ci sono fra la meccanica quantistica e la meccanica statistica, in particolare vogliamo rispondere 
+alla domanda se sia possibile descrivere i fenomeni quantomeccanici tramite lo spazio delle fasi classico. Il problema risultata fondato e nasce dal 
+fatto che la probabilità di trovare una particella in una certa regione di spazio e in un certo intervallo di momenti è data da 
+\begin{align*}
+  P( x | \psi) = \int_{I_x} \abs{\bk{x |\psi}}^2 \, dx \; , \quad P( p | \psi) = \int_{I_p} \abs{\bk{p |\psi}}^2 \, dp \; .
+\end{align*}
+La somiglianza con la meccanica statistica è chiara: la proiezione dello stato su un autostato generalizzato è analoga alla densità di probabilità 
+$ \rho(x,p) $ nello spazio delle fasi classico. La risposta alla nostra domanda è stata per la prima volta da Wigner nel 1932.
+
+Vogliamo trovare una distribuzione di probabilità che descrive uno stato $ \k{\psi} $ nello spazio delle fasi, 
+cioè che riesca a riprodurne le statistiche. Consideriamo la seguente 
+\begin{align*}
+  W_\psi (x,p) &\coloneq \frac1{2\pi\hbar} \int \bka{ x + \frac{y}2 \Big| \psi} \bka{\psi \Big| x - \frac{y}2 } e^{- i p y/\hbar} \, dy
+  \\
+  &= \frac1{2\pi\hbar} \int \psi( x + y/2) \psi^*( x - y/2) e^{- i p y/\hbar} \, dy
+\end{align*}
+detta \textit{funzione di Wigner}, tale funzione rispetta le seguenti proprietà:
+\begin{itemize}
+  \item è reale, infatti 
+  \begin{align*}
+    W^*_\psi(x,p) &= \frac1{2\pi\hbar} \int \psi^*( x + y/2) \psi( x - y/2) e^{ i p y/\hbar} \, dy 
+    \\
+    &= \frac1{2\pi\hbar} \int \psi^*( x - \tilde{y}/2) \psi( x + \tilde{y}/2) e^{- i p \tilde{y}/\hbar} \, d\tilde{y} = W_\psi(x,p)
+  \end{align*}
+  \item ha le marginali giuste, per l'integrazione in $ p $ abbiamo
+  \begin{align*}
+    \int W_\psi(x,p) \,dp = \frac1{2\pi\hbar} \int \psi( x + y/2) \psi^*( x - y/2) \delta( y ) \, dy = \abs{\psi(x)}^2
+  \end{align*}
+  mentre per l'integrazione in $ x $ si ha 
+  \begin{align*}
+    \int W_\psi(x,p) \,dx = 
+  \end{align*}
+\end{itemize} 
+
+
+
+
 
 
 
 \chapter{Oscillatore armonico}
 
-L'oscillatore armonico presenta un operatore hamiltoniano formato dal termine cinetico e da un potenziale quadratico, cioè
+L'hamiltoniana dell'oscillatore armonico è
 \begin{align*}
   H = \frac{P^2}{2M} + \frac{M\omega^2}2 Q^2
 \end{align*}
-dove $ P $ è l'operatore momento e $ Q $ l'operatore posizione.
+dove $ P $ è l'operatore momento e $ Q $ l'operatore posizione. In questa sezione studieremo come risolvere questo sistema sia in modo algebrico sia 
+analiticamente nella rappresentazione delle coordinate.
 
 \section{Soluzione algebrica}
 
