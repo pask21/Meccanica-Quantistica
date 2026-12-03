@@ -1568,23 +1568,38 @@ cioè che riesca a riprodurne le statistiche. Consideriamo la seguente
   \\
   &= \frac1{2\pi\hbar} \int \psi( x + y/2) \psi^*( x - y/2) e^{- i p y/\hbar} \, dy
 \end{align*}
-detta \textit{funzione di Wigner}, tale funzione rispetta le seguenti proprietà:
-\begin{itemize}
-  \item è reale, infatti 
+detta \textit{funzione di Wigner}, tale funzione rispetta le seguenti proprietà.
+\begin{enumerate}
+  \item È reale, infatti 
   \begin{align*}
     W^*_\psi(x,p) &= \frac1{2\pi\hbar} \int \psi^*( x + y/2) \psi( x - y/2) e^{ i p y/\hbar} \, dy 
     \\
-    &= \frac1{2\pi\hbar} \int \psi^*( x - \tilde{y}/2) \psi( x + \tilde{y}/2) e^{- i p \tilde{y}/\hbar} \, d\tilde{y} = W_\psi(x,p)
+    &= \frac1{2\pi\hbar} \int \psi^*( x - \tilde{y}/2) \psi( x + \tilde{y}/2) e^{- i p \tilde{y}/\hbar} \, d\tilde{y} = W_\psi(x,p) \;.
   \end{align*}
-  \item ha le marginali giuste, per l'integrazione in $ p $ abbiamo
+  \item Ha le marginali giuste, per l'integrazione in $ p $ abbiamo 
   \begin{align*}
-    \int W_\psi(x,p) \,dp = \frac1{2\pi\hbar} \int \psi( x + y/2) \psi^*( x - y/2) \delta( y ) \, dy = \abs{\psi(x)}^2
+    \int W_\psi(x,p) \,dp = \int \psi( x + y/2) \psi^*( x - y/2) \delta( y ) \, dy = \abs{\psi(x)}^2 \;,
   \end{align*}
-  mentre per l'integrazione in $ x $ si ha 
+  il fattore $ 1/2\pi \hbar $ è stato assorbito per ottenere la $ \delta(y) $ trasformando in Fourier.
+  Mentre per l'integrazione in $ x $ si ha ($ \hbar = 1 $)
   \begin{align*}
-    \int W_\psi(x,p) \,dx = 
+    2 \pi \,\int W_\psi(x,p) \,dx &= \iint \b{x} e^{i \hat{P} y/2} \k{\psi} \b{\psi} e^{i \hat{P} y/2} \k{x} e^{- i p y} \,dx\,dy
+    \\
+    &= \int \Tr\left[ e^{i \hat{P} y/2} \k{\psi} \b{\psi} e^{i \hat{P} y/2} \right] e^{- i p y} \,dy 
+    = \int \Tr\left[ e^{i \hat{P} y} \k{\psi} \b{\psi} \right] e^{- i p y} \,dy 
+    \\
+    &= \iint \b{\ti{p}} e^{i \hat{P} y} \k{\psi} \bk{\psi | \ti{p}} e^{- i p y/} \,d\tilde{p}\,dy 
+    = \iint \bk{\ti{p} | \psi} \bk{\psi | \ti{p}}  e^{i \ti{p} y} e^{- i p y} \,dy \,d\tilde{p}
+    \\
+    &=  \int \bk{\ti{p} | \psi} \bk{\psi | \ti{p}} 2\pi \delta(\ti{p} - p)  \,d\tilde{p} = 2\pi \abs{\psi(p)}^2\;,
   \end{align*}
-\end{itemize} 
+  dove abbiamo sfruttato che possiamo fare la traccia in qualunque base vogliamo e quindi l'abbiamo fatta con gli autostati dell'impulso.
+  \item Grazie al punto precedente è normalizzata, $ \iint W_\psi(x,p) \,dx\,dp = 1 $.
+\end{enumerate} 
+Anche se rispetta tutte queste proprietà, per essere una distribuzione di probabilità deve anche essere semi-positiva, cosa che non rispetta 
+dato che in generale può essere $  W_\psi(x,p) < 0 $. È il prezzo che paghiamo per fare una descrizione congiunta di posizione e momento, e per questo 
+motivo è detta \textit{quasi-distribuzione}.
+
 
 
 
