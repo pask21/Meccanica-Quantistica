@@ -1600,191 +1600,6 @@ Anche se rispetta tutte queste proprietà, per essere una distribuzione di proba
 dato che in generale può essere $  W_\psi(x,p) < 0 $. È il prezzo che paghiamo per fare una descrizione congiunta di posizione e momento, e per questo 
 motivo è detta \textit{quasi-distribuzione}.
 
-
-
-
-
-
-
-
-\chapter{Oscillatore armonico}
-
-L'hamiltoniana dell'oscillatore armonico è
-\begin{align*}
-  H = \frac{P^2}{2M} + \frac{M\omega^2}2 Q^2
-\end{align*}
-dove $ P $ è l'operatore momento e $ Q $ l'operatore posizione. In questa sezione studieremo come risolvere questo sistema sia in modo algebrico sia 
-analiticamente nella rappresentazione delle coordinate.
-
-\section{Soluzione algebrica}
-
-Riscriviamo l'operatore hamiltoniano con degli operatori adimensionali $ p $ e $ q $ definiti come 
-\begin{align*}
-  q = \sqrt{\frac{M\omega}\hbar} \, Q, \qquad p = \sqrt{\frac1{M\hbar\omega}} \, P
-\end{align*}
-i quali soddisfano $ [q, p] = [Q, P/\hbar] = i $, e l'hamiltoniana diventa
-\begin{align*}
-  H = \frac{\hbar \omega}2 \left( p^2 + q^2 \right).
-\end{align*}
-Inoltre definiamo anche un operatore $ a $ e il suo aggiunto $ a^\dag $ in modo che 
-\begin{align*}
-  a = \frac{q + ip}{\sqrt2}, \qquad a^\dag = \frac{q - ip}{\sqrt2}
-\end{align*}
-che grazie alla relazione di commutazione $ [Q, P ] = i \hbar $ (per il caso unidimensionale) si ha  
-\begin{align*}
-  [a, a^\dag] = 1
-\end{align*}
-e in termini di questi operatori $ H $ diventa 
-\begin{align*}
-  H = \frac{\hbar \omega}2 \left( aa^\dag + a^\dag a \right) = {\hbar \omega} \left( aa^\dag -\frac12 \right) 
-  = {\hbar \omega} \left( a^\dag a + \frac12 \right).
-\end{align*}
-Con l'hamiltoniana in questa forma, il problema di trovare gli autovalori di $ H $ si riduce a studiare l'operatore hermitiano 
-\begin{align*}
-  N = a^\dag a,
-\end{align*}
-notiamo inoltre che $ N $ deve condividere lo spettro $ H $ anche perché $ [H, N] = 0 $. Per trovare gli autovettori $ \k{\nu} $ di $ N $ calcoliamo 
-prima le relazioni di commutazione $ [N,a] $ e $ [N, a^\dag] $, tramite la formula 
-\begin{align*}
-  [AB,C] = A[B,C] + [A,C] B
-\end{align*}
-si ha che 
-\begin{align*}
-  [N, a] &= [a^\dag, a] a = - a
-  \\
-  [N, a^\dag] &= a^\dag [a, a^\dag] = a^\dag.
-\end{align*}
-Risolviamo quindi $ N\k{\nu} = \nu \k{\nu} $ con $ \bk{\nu | \nu} \neq 0 $:
-\begin{align*}
-  Na\k{\nu} = \left( a N - a \right) \k{\nu} = (\nu - 1) a\k{\nu}
-\end{align*}
-per tanto $ a\k{\nu} $ è autovettore di $ N $ con autovalore $ \nu - 1 $. La norma quadra di tale autovettore vale 
-\begin{align*}
-  (a\k{\nu}, a\k{\nu}) = \bk{\nu | a^\dag a| \nu} = \bk{\nu | N | \nu} = \nu \bk{\nu |\nu} \geq 0
-\end{align*}
-e dato che deve essere semi positiva allora gli autovalori rispettano $ \nu \geq 0 $. Iterando l'operatore $ a $ si ottiene una sequenza di autovettori 
-con autovalori $ \nu - 1, \nu - 2, \dots $ che termina necessariamente con $ \nu = 0 $ dato che $ a \k{0} = 0 $. Lo stesso procedimento ma con 
-l'operatore $ a^\dag $ porta a 
-\begin{align*}
-  N a^\dag \k{\nu} = \left( a^\dag N + a^\dag \right) \k{\nu} = \left( \nu + 1 \right) a^\dag \k{\nu}
-\end{align*}
-e quindi $ a^\dag \k{\nu} $ è autovettore di $ N $ con autovalore $ \nu + 1 $, inoltre $ a^\dag\k{\nu} $ non può essere il vettore nullo perché la sua norma 
-quadra vale 
-\begin{align*}
-  (a^\dag \k{\nu}, a^\dag \k{\nu}) = \bk{\nu | a a^\dag | \nu} = \bk{\nu | aa^\dag + a^\dag a - a^\dag a| \nu } = \bk{\nu | N + 1 | \nu}= (\nu + 1) \bk{\nu | \nu}
-\end{align*}
-e dato che $ \nu \geq 0 $ non si può annullare, per ciò anche $ \k{\nu} \neq 0 $.
-
-Grazie ai due operatori $ a, a^\dag $ abbiamo trovato che lo spettro di $ N $ e quindi anche di $ H $ è discreto con autovalori 
-\begin{align*}
-  \nu \in \mathbb{N} \cup \{0\} = \mathbb{N}_0
-\end{align*}
-che ridefiniamo quindi con $ \nu = n $. Il vettore $ a^\dag \k{n} $ è proporzionale all'autovettore $ \k{n + 1} $ dato che corrisponde all'autovalore 
-$ n+1 $ perciò possiamo scrivere $ a^\dag \k{n} = C_n \k{n+1} $ e per determinare $ C_n $ ci basta considerare la norma:
-\begin{align*}
-  \abs{C_n}^2 \bk{n+1|n+1} = \bk{n | a a^\dag | n } = n+1
-\end{align*}
-e quindi $ \abs{C_n} = \sqrt{n+1} $. Dato che la fase degli autovettori di $ N $ è arbitraria possiamo sceglierla in modo che $ C_n $ sia reale pertanto 
-\begin{align*}
-  a^\dag \k{n} = \sqrt{n+1}\, \k{n+1} \implies \k{n} = \frac1{\sqrt{n!}} (a^\dag)^n \k{0}.
-\end{align*}
-Possiamo calcolare gli elementi di matrice di entrambi gli operatori e cioè 
-\begin{align*}
-  \bk{n' | a^\dag | n} = \sqrt{n+1}\, \bk{n' | n+1} = \sqrt{n+1} \,\delta_{n', n+1}
-\end{align*}
-mentre per $ a $ possiamo trasporre gli elementi di $ a^\dag $ ovvero 
-\begin{align*}
-  \bk{n' | a | n} = \sqrt{n' + 1} \, \bk{n | n' + 1} = \sqrt{n' + 1} \, \delta_{n, n'+1} = \sqrt{n} \, \delta_{n - 1, n'}
-\end{align*}
-da cui segue che l'azione di $ a $ su un autovettore $ \k{n} $ vale 
-\begin{align*}
-  a \k{n} = \sqrt{n} \, \k{n - 1} \quad n \neq 0, \qquad a\k{0} = 0.
-\end{align*}
-Di conseguenza l'operatore $ N $ agisce come 
-\begin{align*}
-  N \k{n} = a^\dag a\k{n} =  \sqrt{n} \, a^\dag\k{n - 1} = n \k{n}, \qquad N \k{0} = 0
-\end{align*}
-e quindi possiamo scrivere gli autovalori dell'hamiltoniana dell'oscillatore armonico cioè
-\begin{align*}
-  H \k{n} = {\hbar \omega} \left( N + \frac12 \right)\k{n} = {\hbar \omega} \left( n + \frac12 \right) \k{n} \eqcolon E_n \k{n}
-\end{align*}
-con $ n = 0, 1, 2, \dots $. Da ciò che abbiamo ricavato traiamo varie conclusioni. Lo spettro dell'energia e quindi i valori 
-possibili delle misure sono discreti ed equi spaziati di $ \hbar \omega $, da cui deriva la tesi dei \textit{quanti} di energia. 
-Il valore minimo dell'energia non è $ 0 $, come previsto dalla teoria classica in caso di punto materiale fermo nell'origine, ma è $ {\hbar \omega}/2 $.
-
-
-\section{Soluzione analitica}
-
-Nella rappresentazione in coordinate rispetto alla posizione l'equazione $ H\k{\psi} = E \k{\psi} $ diventa 
-\begin{align*}
-  -\frac{\hbar^2}{2M} \frac{d^2 \psi(x)}{dx^2} + \frac{M \omega^2}2 x^2 \psi(x) = E \psi(x).
-\end{align*}
-Per trattare questa equazione differenziale definiamo la coordinata e l'autovalore adimensionale $ q, \lambda $:
-\begin{align*}
-  q = \sqrt{\frac{M\omega}{\hbar}} \,x, \qquad \lambda = \frac{2E}{\hbar \omega}
-\end{align*}
-dove notiamo che l'unica lunghezza costruibile con le grandezze in gioco è $ x_0 = \sqrt{\hbar/M\omega} $ perciò $ q = x/x_0 $ era l'unica scelta 
-possibile. Indicando con $ \psi(x) = u (q) $ l'equazione agli autovalori diventa 
-\begin{align*}
-  \frac{d^2 u}{dq^2} + \left( \lambda - q^2 \right) u = 0
-\end{align*}
-e osserviamo che asintoticamente per $ \lambda - q^2 \sim q^2 $ si ottiene come soluzione gli esponenziali $ e^{q^2 /2} $ e $ e^{-q^2 /2} $, tuttavia la 
-prima soluzione diverge e quindi non appartiene allo spazio di Hilbert esteso. Questa osservazione ci motiva a cercare soluzioni della forma 
-\begin{align*}
-  u(q) = H(q) e^{-{q^2}/2}
-\end{align*}
-dato che asintoticamente dobbiamo avere il comportando di una gaussiana. Fattorizzando nell'equazione la gaussiana si ottiene un'equazione per $ H(q) $:
-\begin{align*}
-  H'' - 2 q H' + \left( \lambda - 1 \right) H = 0
-\end{align*}
-che è nota come \textit{equazione di Hermite}. Questa equazione differenziale è a coefficienti regolari infatti $ -2q $ è un monomio e $ \lambda - 1 $ 
-è una costante, per tanto la soluzione è una funzione intera (analitica su tutto $ \C $) e quindi esprimibile come serie di potenze:
-\begin{align*}
-  H(q) = \sum_{n = 0}^\infty a_n q^n.
-\end{align*}
-Inserendo la serie di potenze nell'equazione di Hermite si ottiene 
-\begin{align*}
-  2 a_2 + (\lambda - 1)a_0 + \sum_{n = 1}^\infty q^n \left[ \phb a_{n+2} (n+2)(n+1) - 2 a_n n + (\lambda -1)a_n  \right]  = 0
-\end{align*}
-e richiedendo che sia nulla per ogni potenza $ q^n $ si ottiene la relazione fra i coefficienti 
-\begin{align} \label{eq: ricorsiva per coefficienti dei polinomi di Hermite}
-  a_{n+2} = \frac{2n + 1 - \lambda}{(n+2) (n+1)} a_n \quad \text{con} \; n \geq 0.
-\end{align}
-La serie risultante da questi coefficienti è convergente come si può vedere dal rapporto $ a_{n+2}/a_{n} \to \frac2n < 1 $ tuttavia questa soluzione è 
-asintoticamente un esponenziale del tipo $ e^{q^2} $ che era proprio la soluzione che avevamo già scartato. Quindi l'unico modo per avere una soluzione 
-che non diverga è che la serie termini quindi avere 
-\begin{align*}
-  \lambda = 2N + 1
-\end{align*}
-per un qualche $ N \in \mathbb{N}_0 $, ma questo termina soltanto i coefficienti della stessa parità di $ N $, questo perché la relazione fra 
-i coefficienti lega $ a_{n+2} $ ad $ a_n $ per cui si ottiene due catene indipendenti per i termini pari che iniziano con $ a_0 $ e per quelli 
-dispari che iniziano con $ a_1 $. Quindi scegliendo per $ N $ pari dobbiamo scegliere $ a_1 = 0 $, mentre per $ N $ dispari si sceglie $ a_0 = 0 $ e 
-così $ H_N(q) $ è un polinomio di grado finito $ N $. Avendo trovato i possibili valori di $ \lambda $ allora abbiamo anche gli autovalori dell'energia:
-\begin{align*}
-  E_N = \hbar\omega \,\frac{\lambda(N)}2 = \hbar \omega \left( N + \frac12 \right) \quad \text{con} \; N \in \mathbb{N}_0
-\end{align*}
-che sono proprio quelli che avevamo trovato nella soluzione algebrica.
-
-Abbiamo mostrato quindi che l'insieme dei polinomi che risolvono l'equazione ricorsiva \eqref{eq: ricorsiva per coefficienti dei polinomi di Hermite} 
-hanno un solo parametro libero, che seleziona la catena con la parità di $ N $, sostituendo $ \lambda = 2N +1 $ nell'equazione di Hermite otteniamo 
-\begin{align*}
-  H'' - 2qH' + 2N H = 0.
-\end{align*}
-Le soluzioni a questa equazione sono date dai \textit{polinomi di Hermite} (nella catena della parità di $ N $) e dato che possono differire per una 
-costante si sceglie il termine $ a_N = 2^N $, che porta alla forma chiusa 
-\begin{align*}
-  H_N(q) = N!\sum_{k = 0}^{\lfloor N/2 \rfloor} \frac{ (-1)^k (2q)^{N - 2k} }{k! (N - 2k)!}.
-\end{align*}
-Esiste una forma più comoda che permette di ricavarsi il polinomio di Hermite $ N $-esimo ed è tramite la funzione generatrice $ G(q, s) $:
-\begin{align*}
-  G(q,s) = e^{(-s^2 + 2sq)} = \sum_{N = 0}^\infty \frac{H_N(q)}{N!} s^N
-\end{align*}
-ovvero i polinomi di Hermite sono i coefficienti dello sviluppo in Taylor di $ G(q,s) $ in $ s = 0 $, per tanto si ottengono come 
-\begin{align*}
-  H_N(q) = \frac{d^N}{ds^N} \left. \phB G(q,s) \right|_{s=0} = e^{q^2} \frac{d^N}{ds^N}  \left. e^{- (s - q)^2} \right|_{s=0}.
-  % = (-1)^N e^{q^2}  \frac{d^N}{dq^N}  \left. e^{}
-\end{align*}
-
 \chapter{Sistemi interagenti}
 
 \section{Base composta}
@@ -2447,9 +2262,226 @@ mentre per $ k = 1 $ si hanno i vettori che trasformano come
   \v{R}(\alpha \beta \gamma)\, V_q \, \v{R}^{-1}(\alpha \beta \gamma) = 
 \end{align*}
 
+\chapter{Problemi}
+
+\section{Oscillatore armonico}
+
+L'hamiltoniana dell'oscillatore armonico è
+\begin{align*}
+  H = \frac{P^2}{2M} + \frac{M\omega^2}2 Q^2
+\end{align*}
+dove $ P $ è l'operatore momento e $ Q $ l'operatore posizione. In questa sezione studieremo come risolvere questo sistema sia in modo algebrico sia 
+analiticamente nella rappresentazione delle coordinate.
+
+\subsection{Soluzione algebrica}
+
+Riscriviamo l'operatore hamiltoniano con degli operatori adimensionali $ p $ e $ q $ definiti come 
+\begin{align*}
+  q = \sqrt{\frac{M\omega}\hbar} \, Q, \qquad p = \sqrt{\frac1{M\hbar\omega}} \, P
+\end{align*}
+i quali soddisfano $ [q, p] = [Q, P/\hbar] = i $, e l'hamiltoniana diventa
+\begin{align*}
+  H = \frac{\hbar \omega}2 \left( p^2 + q^2 \right).
+\end{align*}
+Inoltre definiamo anche un operatore $ a $ e il suo aggiunto $ a^\dag $ in modo che 
+\begin{align*}
+  a = \frac{q + ip}{\sqrt2}, \qquad a^\dag = \frac{q - ip}{\sqrt2}
+\end{align*}
+che grazie alla relazione di commutazione $ [Q, P ] = i \hbar $ (per il caso unidimensionale) si ha  
+\begin{align*}
+  [a, a^\dag] = 1
+\end{align*}
+e in termini di questi operatori $ H $ diventa 
+\begin{align*}
+  H = \frac{\hbar \omega}2 \left( aa^\dag + a^\dag a \right) = {\hbar \omega} \left( aa^\dag -\frac12 \right) 
+  = {\hbar \omega} \left( a^\dag a + \frac12 \right).
+\end{align*}
+Con l'hamiltoniana in questa forma, il problema di trovare gli autovalori di $ H $ si riduce a studiare l'operatore hermitiano 
+\begin{align*}
+  N = a^\dag a,
+\end{align*}
+notiamo inoltre che $ N $ deve condividere lo spettro $ H $ anche perché $ [H, N] = 0 $. Per trovare gli autovettori $ \k{\nu} $ di $ N $ calcoliamo 
+prima le relazioni di commutazione $ [N,a] $ e $ [N, a^\dag] $, tramite la formula 
+\begin{align*}
+  [AB,C] = A[B,C] + [A,C] B
+\end{align*}
+si ha che 
+\begin{align*}
+  [N, a] &= [a^\dag, a] a = - a
+  \\
+  [N, a^\dag] &= a^\dag [a, a^\dag] = a^\dag.
+\end{align*}
+Risolviamo quindi $ N\k{\nu} = \nu \k{\nu} $ con $ \bk{\nu | \nu} \neq 0 $:
+\begin{align*}
+  Na\k{\nu} = \left( a N - a \right) \k{\nu} = (\nu - 1) a\k{\nu}
+\end{align*}
+per tanto $ a\k{\nu} $ è autovettore di $ N $ con autovalore $ \nu - 1 $. La norma quadra di tale autovettore vale 
+\begin{align*}
+  (a\k{\nu}, a\k{\nu}) = \bk{\nu | a^\dag a| \nu} = \bk{\nu | N | \nu} = \nu \bk{\nu |\nu} \geq 0
+\end{align*}
+e dato che deve essere semi positiva allora gli autovalori rispettano $ \nu \geq 0 $. Iterando l'operatore $ a $ si ottiene una sequenza di autovettori 
+con autovalori $ \nu - 1, \nu - 2, \dots $ che termina necessariamente con $ \nu = 0 $ dato che $ a \k{0} = 0 $. Lo stesso procedimento ma con 
+l'operatore $ a^\dag $ porta a 
+\begin{align*}
+  N a^\dag \k{\nu} = \left( a^\dag N + a^\dag \right) \k{\nu} = \left( \nu + 1 \right) a^\dag \k{\nu}
+\end{align*}
+e quindi $ a^\dag \k{\nu} $ è autovettore di $ N $ con autovalore $ \nu + 1 $, inoltre $ a^\dag\k{\nu} $ non può essere il vettore nullo perché la sua norma 
+quadra vale 
+\begin{align*}
+  (a^\dag \k{\nu}, a^\dag \k{\nu}) = \bk{\nu | a a^\dag | \nu} = \bk{\nu | aa^\dag + a^\dag a - a^\dag a| \nu } = \bk{\nu | N + 1 | \nu}= (\nu + 1) \bk{\nu | \nu}
+\end{align*}
+e dato che $ \nu \geq 0 $ non si può annullare, per ciò anche $ \k{\nu} \neq 0 $.
+
+Grazie ai due operatori $ a, a^\dag $ abbiamo trovato che lo spettro di $ N $ e quindi anche di $ H $ è discreto con autovalori 
+\begin{align*}
+  \nu \in \mathbb{N} \cup \{0\} = \mathbb{N}_0
+\end{align*}
+che ridefiniamo quindi con $ \nu = n $. Il vettore $ a^\dag \k{n} $ è proporzionale all'autovettore $ \k{n + 1} $ dato che corrisponde all'autovalore 
+$ n+1 $ perciò possiamo scrivere $ a^\dag \k{n} = C_n \k{n+1} $ e per determinare $ C_n $ ci basta considerare la norma:
+\begin{align*}
+  \abs{C_n}^2 \bk{n+1|n+1} = \bk{n | a a^\dag | n } = n+1
+\end{align*}
+e quindi $ \abs{C_n} = \sqrt{n+1} $. Dato che la fase degli autovettori di $ N $ è arbitraria possiamo sceglierla in modo che $ C_n $ sia reale pertanto 
+\begin{align*}
+  a^\dag \k{n} = \sqrt{n+1}\, \k{n+1} \implies \k{n} = \frac1{\sqrt{n!}} (a^\dag)^n \k{0}.
+\end{align*}
+Possiamo calcolare gli elementi di matrice di entrambi gli operatori e cioè 
+\begin{align*}
+  \bk{n' | a^\dag | n} = \sqrt{n+1}\, \bk{n' | n+1} = \sqrt{n+1} \,\delta_{n', n+1}
+\end{align*}
+mentre per $ a $ possiamo trasporre gli elementi di $ a^\dag $ ovvero 
+\begin{align*}
+  \bk{n' | a | n} = \sqrt{n' + 1} \, \bk{n | n' + 1} = \sqrt{n' + 1} \, \delta_{n, n'+1} = \sqrt{n} \, \delta_{n - 1, n'}
+\end{align*}
+da cui segue che l'azione di $ a $ su un autovettore $ \k{n} $ vale 
+\begin{align*}
+  a \k{n} = \sqrt{n} \, \k{n - 1} \quad n \neq 0, \qquad a\k{0} = 0.
+\end{align*}
+Di conseguenza l'operatore $ N $ agisce come 
+\begin{align*}
+  N \k{n} = a^\dag a\k{n} =  \sqrt{n} \, a^\dag\k{n - 1} = n \k{n}, \qquad N \k{0} = 0
+\end{align*}
+e quindi possiamo scrivere gli autovalori dell'hamiltoniana dell'oscillatore armonico cioè
+\begin{align*}
+  H \k{n} = {\hbar \omega} \left( N + \frac12 \right)\k{n} = {\hbar \omega} \left( n + \frac12 \right) \k{n} \eqcolon E_n \k{n}
+\end{align*}
+con $ n = 0, 1, 2, \dots $. Da ciò che abbiamo ricavato traiamo varie conclusioni. Lo spettro dell'energia e quindi i valori 
+possibili delle misure sono discreti ed equi spaziati di $ \hbar \omega $, da cui deriva la tesi dei \textit{quanti} di energia. 
+Il valore minimo dell'energia non è $ 0 $, come previsto dalla teoria classica in caso di punto materiale fermo nell'origine, ma è $ {\hbar \omega}/2 $.
 
 
-\chapter{Potenziale radiale}
+\subsection{Soluzione analitica}
+
+Nella rappresentazione in coordinate rispetto alla posizione l'equazione $ H\k{\psi} = E \k{\psi} $ diventa 
+\begin{align*}
+  -\frac{\hbar^2}{2M} \frac{d^2 \psi(x)}{dx^2} + \frac{M \omega^2}2 x^2 \psi(x) = E \psi(x).
+\end{align*}
+Per trattare questa equazione differenziale definiamo la coordinata e l'autovalore adimensionale $ q, \lambda $:
+\begin{align*}
+  q = \sqrt{\frac{M\omega}{\hbar}} \,x, \qquad \lambda = \frac{2E}{\hbar \omega}
+\end{align*}
+dove notiamo che l'unica lunghezza costruibile con le grandezze in gioco è $ x_0 = \sqrt{\hbar/M\omega} $ perciò $ q = x/x_0 $ era l'unica scelta 
+possibile. Indicando con $ \psi(x) = u (q) $ l'equazione agli autovalori diventa 
+\begin{align*}
+  \frac{d^2 u}{dq^2} + \left( \lambda - q^2 \right) u = 0
+\end{align*}
+e osserviamo che asintoticamente per $ \lambda - q^2 \sim q^2 $ si ottiene come soluzione gli esponenziali $ e^{q^2 /2} $ e $ e^{-q^2 /2} $, tuttavia la 
+prima soluzione diverge e quindi non appartiene allo spazio di Hilbert esteso. Questa osservazione ci motiva a cercare soluzioni della forma 
+\begin{align*}
+  u(q) = H(q) e^{-{q^2}/2}
+\end{align*}
+dato che asintoticamente dobbiamo avere il comportando di una gaussiana. Fattorizzando nell'equazione la gaussiana si ottiene un'equazione per $ H(q) $:
+\begin{align*}
+  H'' - 2 q H' + \left( \lambda - 1 \right) H = 0
+\end{align*}
+che è nota come \textit{equazione di Hermite}. Questa equazione differenziale è a coefficienti regolari infatti $ -2q $ è un monomio e $ \lambda - 1 $ 
+è una costante, per tanto la soluzione è una funzione intera (analitica su tutto $ \C $) e quindi esprimibile come serie di potenze:
+\begin{align*}
+  H(q) = \sum_{n = 0}^\infty a_n q^n.
+\end{align*}
+Inserendo la serie di potenze nell'equazione di Hermite si ottiene 
+\begin{align*}
+  2 a_2 + (\lambda - 1)a_0 + \sum_{n = 1}^\infty q^n \left[ \phb a_{n+2} (n+2)(n+1) - 2 a_n n + (\lambda -1)a_n  \right]  = 0
+\end{align*}
+e richiedendo che sia nulla per ogni potenza $ q^n $ si ottiene la relazione fra i coefficienti 
+\begin{align} \label{eq: ricorsiva per coefficienti dei polinomi di Hermite}
+  a_{n+2} = \frac{2n + 1 - \lambda}{(n+2) (n+1)} a_n \quad \text{con} \; n \geq 0.
+\end{align}
+La serie risultante da questi coefficienti è convergente come si può vedere dal rapporto $ a_{n+2}/a_{n} \to \frac2n < 1 $ tuttavia questa soluzione è 
+asintoticamente un esponenziale del tipo $ e^{q^2} $ che era proprio la soluzione che avevamo già scartato. Quindi l'unico modo per avere una soluzione 
+che non diverga è che la serie termini quindi avere 
+\begin{align*}
+  \lambda = 2N + 1
+\end{align*}
+per un qualche $ N \in \mathbb{N}_0 $, ma questo termina soltanto i coefficienti della stessa parità di $ N $, questo perché la relazione fra 
+i coefficienti lega $ a_{n+2} $ ad $ a_n $ per cui si ottiene due catene indipendenti per i termini pari che iniziano con $ a_0 $ e per quelli 
+dispari che iniziano con $ a_1 $. Quindi scegliendo per $ N $ pari dobbiamo scegliere $ a_1 = 0 $, mentre per $ N $ dispari si sceglie $ a_0 = 0 $ e 
+così $ H_N(q) $ è un polinomio di grado finito $ N $. Avendo trovato i possibili valori di $ \lambda $ allora abbiamo anche gli autovalori dell'energia:
+\begin{align*}
+  E_N = \hbar\omega \,\frac{\lambda(N)}2 = \hbar \omega \left( N + \frac12 \right) \quad \text{con} \; N \in \mathbb{N}_0
+\end{align*}
+che sono proprio quelli che avevamo trovato nella soluzione algebrica.
+
+Abbiamo mostrato quindi che l'insieme dei polinomi che risolvono l'equazione ricorsiva \eqref{eq: ricorsiva per coefficienti dei polinomi di Hermite} 
+hanno un solo parametro libero, che seleziona la catena con la parità di $ N $, sostituendo $ \lambda = 2N +1 $ nell'equazione di Hermite otteniamo 
+\begin{align*}
+  H'' - 2qH' + 2N H = 0.
+\end{align*}
+Le soluzioni a questa equazione sono date dai \textit{polinomi di Hermite} (nella catena della parità di $ N $) e dato che possono differire per una 
+costante si sceglie il termine $ a_N = 2^N $, che porta alla forma chiusa 
+\begin{align*}
+  H_N(q) = N!\sum_{k = 0}^{\lfloor N/2 \rfloor} \frac{ (-1)^k (2q)^{N - 2k} }{k! (N - 2k)!}.
+\end{align*}
+Esiste una forma più comoda che permette di ricavarsi il polinomio di Hermite $ N $-esimo ed è tramite la funzione generatrice $ G(q, s) $:
+\begin{align*}
+  G(q,s) = e^{(-s^2 + 2sq)} = \sum_{N = 0}^\infty \frac{H_N(q)}{N!} s^N
+\end{align*}
+ovvero i polinomi di Hermite sono i coefficienti dello sviluppo in Taylor di $ G(q,s) $ in $ s = 0 $, per tanto si ottengono come 
+\begin{align*}
+  H_N(q) = \frac{d^N}{ds^N} \left. \phB G(q,s) \right|_{s=0} = e^{q^2} \frac{d^N}{ds^N}  \left. e^{- (s - q)^2} \right|_{s=0}.
+  % = (-1)^N e^{q^2}  \frac{d^N}{dq^N}  \left. e^{}
+\end{align*}
+
+\section{Buca di potenziale}
+
+Il problema della particella in una buca di potenziale 1D è caratterizzato dalla seguente hamiltoniana 
+\begin{align*}
+  H = \frac{P^2}{2m} + V(x) \; , \quad \text{con} \quad V(x) = 
+  \begin{cases}
+    V_0 \quad &\abs{x} \geq b \\
+    0 \quad &\abs{x} < b\;,
+  \end{cases}
+\end{align*}
+vogliamo trovare lo spettro e le autofunzioni. 
+
+Per trovare gli stati stazionari dobbiamo trovare gli autostati dell'hamiltoniana cioè risolvere 
+\begin{align*}
+  H\k{\psi} = E \k{\psi}\;,
+\end{align*}
+che in rappresentazione delle coordinate sono dati dalle soluzioni dell'equazione 
+\begin{align*}
+  -\frac{\hbar^2}{2m} \der[2]{}{x} \psi(x) = \left( E - V(x) \right) \psi(x) \;.
+\end{align*}
+Dividiamo le soluzioni in 3 regioni per $ x < -b, \abs{x} < b, x > b  $, definiamo i numeri d'onda 
+\begin{align*}
+  k^2 = \frac{2mE}{\hbar^2} \;,\quad q^2 = \frac{2m (E - V_0)}{\hbar^2}
+\end{align*}
+dove notiamo che $ k \in \R $ mentre se $ E > V_0 $ abbiamo $ q \in \R $, invece se $ E < V_0 $ si ha $ q = i \sqrt{\abs{q^2}} $
+Le 3 funzioni d'onda valgono 
+\begin{align*}
+  \psi(x) &= A e^{ikx} + B e^{-ikx} \qquad \abs{x} < b
+  \\
+  \psi(x) &= C_1 e^{iqx} + D_1 e^{-iqx} \qquad x < -b
+  \\
+  \psi(x) &= C_2 e^{iqx} + D_2 e^{-iqx} \qquad x > b \;,
+\end{align*}
+inoltre per come abbiamo definito $ q $, questa scrittura si può usare in entrambi i casi $ E \gtrless V_0 $, portando a esponente reale nel caso 
+$ E < V_0 $.
+
+
+
+
+\section{Potenziale radiale}
 
 In questa sezione tratteremo alcuni problemi a potenziale centrale come l'atomo di Idrogeno e l'oscillatore armonico tridimensionale.
 L'hamiltoniana di una particella di massa $ m $ in tre dimensioni nella rappresentazione delle coordinate è data da
@@ -2481,7 +2513,7 @@ contorno di
 al fine di evitare un andamento come $ r^{-1} $ e quindi una singolarità nell'origine.
 
 
-\section{Atomo d'Idrogeno}
+\subsection{Atomo d'Idrogeno}
 
 Tratteremo l'atomo d'idrogeno come un sistema a due corpi per poi passare al sistema del centro di massa e quindi ridurlo a un problema di 
 singola particella con massa ridotta in campo centrale. L'hamiltoniana totale è 
@@ -2605,6 +2637,7 @@ Lo stato fondamentale $ \psi_{100} $ è semplicemente
 \begin{align*}
   \psi_{100}(r, \theta, \varphi) = \psi_{100}(r) = \sqrt{\pi r_B^3} \; e^{-r/r_B}\;.
 \end{align*}
+
 
 
 \end{document}
