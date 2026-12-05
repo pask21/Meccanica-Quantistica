@@ -2466,8 +2466,8 @@ Dividiamo le soluzioni in 3 regioni per $ x < -b, \abs{x} < b, x > b  $, definia
 \begin{align*}
   k^2 = \frac{2mE}{\hbar^2} \;,\quad q^2 = \frac{2m (E - V_0)}{\hbar^2}
 \end{align*}
-dove notiamo che $ k \in \R $ mentre se $ E > V_0 $ abbiamo $ q \in \R $, invece se $ E < V_0 $ si ha $ q = i \sqrt{\abs{q^2}} $
-Le 3 funzioni d'onda valgono 
+dove notiamo che $ k \in \R $ mentre se $ E > V_0 $ abbiamo $ q \in \R $, invece se $ E < V_0 $ si ha $ q = i \sqrt{\abs{q^2}} $ immaginario.
+La funzione d'onda nelle 3 regioni vale 
 \begin{align*}
   \psi(x) &= A e^{ikx} + B e^{-ikx} \qquad \abs{x} < b
   \\
@@ -2476,7 +2476,97 @@ Le 3 funzioni d'onda valgono
   \psi(x) &= C_2 e^{iqx} + D_2 e^{-iqx} \qquad x > b \;,
 \end{align*}
 inoltre per come abbiamo definito $ q $, questa scrittura si può usare in entrambi i casi $ E \gtrless V_0 $, portando a esponente reale nel caso 
-$ E < V_0 $.
+$ E < V_0 $. Per ottenere l'evoluzione temporale basta notare che la soluzione all'equazione di Schrödinger per un autostato dell'hamiltoniana è 
+\begin{align*}
+  \k{\psi(t)} = e^{-i E t /\hbar} \k{\psi( t = 0)} \quad \text{con} \quad H\k{\psi} = E \k{\psi}
+\end{align*}
+per cui basta aggiungere il fattore temporale per ottenere la funzione d'onda dipendente dal tempo:
+\begin{align*}
+  \Psi(x,t) = e^{-i E t /\hbar} \, \psi(x)\;.
+\end{align*}
+In questo modo ogni esponenziale diventa una onda piana che si trasmette in un verso.
+
+\textbf{Caso $ E > V_0 $.} Imponiamo che ci sia una particella che viene da sinistra, questo ci seleziona la cosiddetta \textit{base di scattering}
+caratterizzata dal fissare 
+\begin{align*}
+  C_1 = 1 \quad, \quad D_2 = 0
+\end{align*}
+dove $ D_2 = 0 $ ci dice che non arrivano particelle da destra. Con queste condizioni la soluzione è univocamente determinata dato che le condizioni 
+di raccordo a $ \pm b $ forniscono 4 condizioni, mentre le variabili libere erano 6 (infatti lo spazio delle soluzioni di una equazione differenziale del 
+secondo ordine ha dimensione 2).
+
+Le condizioni di raccordo sono 
+\begin{align*}
+  \begin{pmatrix}
+    e^{ikb} & e^{-ikb} \\
+    ike^{ikb} & -ike^{-ikb} 
+  \end{pmatrix}
+  \begin{pmatrix}
+    A \\ B
+  \end{pmatrix}
+  &= 
+  \begin{pmatrix}
+    e^{iqb} & e^{-iqb} \\
+    iqe^{iqb} & -iqe^{-iqb} 
+  \end{pmatrix}
+  \begin{pmatrix}
+    C_2 \\ 0
+  \end{pmatrix}
+  \\
+  \begin{pmatrix}
+    e^{-ikb} & e^{ikb} \\
+    ike^{-ikb} & -ike^{ikb} 
+  \end{pmatrix}
+  \begin{pmatrix}
+    A \\ B
+  \end{pmatrix}
+  &= 
+  \begin{pmatrix}
+    e^{- iqb} & e^{iqb} \\
+    iqe^{-iqb} & -iqe^{iqb} 
+  \end{pmatrix}
+  \begin{pmatrix}
+    1 \\ D_1
+  \end{pmatrix}
+\end{align*}
+dove notiamo che le due matrici a sinistra sono $ M_1(\pm b) $ mentre a destra $ M_2(\pm b) $. Tali matrici sono dette \textit{matrici di trasferimento} 
+e sono utili per risolvere il sistema, infatti essendo invertibili abbiamo 
+\begin{align*}
+    \begin{pmatrix}
+    A \\ B
+  \end{pmatrix}
+  = M_1^{-1}(b) M_2(b) 
+  \begin{pmatrix}
+    C_2 \\ D_2
+  \end{pmatrix}
+\end{align*}
+e lo stesso calcolato in $ -b $ per gli altri coefficienti.
+La soluzione del sistema è data da 
+\begin{alignat}{2}
+  C_2 &= \frac{2kq\,e^{-2iqb}}{\Delta}, &\qquad D_1 &= \frac{i\,(k^2-q^2)\sin(2kb)\,e^{-2iqb}}{\Delta},
+  \\
+  A &= \frac{q\,(k+q)\,e^{-i(k+q)b}}{\Delta}, &\qquad B &= \frac{q\,(k-q)\,e^{i(k-q)b}}{\Delta}\;,
+\end{alignat}
+\begin{gather}
+  \text{con} \qquad \Delta = 2kq\cos(2kb) - i\,(k^2+q^2)\sin(2kb) \;.
+\end{gather}
+È interessante calcolare la riflettanza e la trasmittanza che sono definiti come 
+\begin{align*}
+  R = \frac{\abs{D_1}^2}{\abs{C_1}^2} \quad , \quad T = \frac{\abs{C_2}^2}{\abs{C_1}^2}
+\end{align*}
+che in questo caso in cui $ C_1 = 1 $ valgono 
+\begin{align*}
+  R = |D_1|^2 = \frac{(k^2-q^2)^2\sin^2(2kb)}{4k^2q^2 + (k^2-q^2)^2\sin^2(2kb)}\;,
+  \\
+  T = |C_2|^2 = \frac{4k^2q^2}{4k^2q^2 + (k^2-q^2)^2\sin^2(2kb)}\;,
+\end{align*}
+dove si nota che è rispettata la relazione $ R + T = 1 $. Notiamo che a differenza del caso classico in generale $ R > 0 $, infatti la probabilità che 
+la particella venga riflessa è sempre diversa da 0 anche per energie sopra $ V_0 $.
+
+\textbf{Caso $ E < V_0 $.}
+
+Questo è il caso fisicamente più interessante dato che emergeranno fenomeni che classicamente non si verificherebbero. 
+
 
 
 
