@@ -2485,6 +2485,7 @@ per cui basta aggiungere il fattore temporale per ottenere la funzione d'onda di
   \Psi(x,t) = e^{-i E t /\hbar} \, \psi(x)\;.
 \end{align*}
 In questo modo ogni esponenziale diventa una onda piana che si trasmette in un verso.
+% si potrebbe far vedere come i valori E < 0 non siano accettabili dato che non 
 
 \textbf{Caso $ E > V_0 $.} Imponiamo che ci sia una particella che viene da sinistra, questo ci seleziona la cosiddetta \textit{base di scattering}
 caratterizzata dal fissare 
@@ -2542,14 +2543,14 @@ e sono utili per risolvere il sistema, infatti essendo invertibili abbiamo
 \end{align*}
 e lo stesso calcolato in $ -b $ per gli altri coefficienti.
 La soluzione del sistema è data da 
-\begin{alignat}{2}
+\begin{alignat*}{2}
   C_2 &= \frac{2kq\,e^{-2iqb}}{\Delta}, &\qquad D_1 &= \frac{i\,(k^2-q^2)\sin(2kb)\,e^{-2iqb}}{\Delta},
   \\
   A &= \frac{q\,(k+q)\,e^{-i(k+q)b}}{\Delta}, &\qquad B &= \frac{q\,(k-q)\,e^{i(k-q)b}}{\Delta}\;,
-\end{alignat}
-\begin{gather}
+\end{alignat*}
+\begin{gather*}
   \text{con} \qquad \Delta = 2kq\cos(2kb) - i\,(k^2+q^2)\sin(2kb) \;.
-\end{gather}
+\end{gather*}
 È interessante calcolare la riflettanza e la trasmittanza che sono definiti come 
 \begin{align*}
   R = \frac{\abs{D_1}^2}{\abs{C_1}^2} \quad , \quad T = \frac{\abs{C_2}^2}{\abs{C_1}^2}
@@ -2563,10 +2564,82 @@ che in questo caso in cui $ C_1 = 1 $ valgono
 dove si nota che è rispettata la relazione $ R + T = 1 $. Notiamo che a differenza del caso classico in generale $ R > 0 $, infatti la probabilità che 
 la particella venga riflessa è sempre diversa da 0 anche per energie sopra $ V_0 $.
 
+Possiamo concludere che per $ E > V_0 $ lo spettro è continuo e con degenerazione 2, perché le soluzioni sono limitate su tutto $ \R $ ma non sono 
+normalizzabili in $ L^2(\R) $ per cui $ E $ non può essere un autovalore, inoltre lo spazio delle soluzioni ha dimensione 2 che è 
+appunto la degenerazione.
+
 \textbf{Caso $ E < V_0 $.}
 
-Questo è il caso fisicamente più interessante dato che emergeranno fenomeni che classicamente non si verificherebbero. 
+Questo è il caso fisicamente più interessante dato che emergeranno fenomeni che classicamente non si verificherebbero. Il numero d'onda $ k $ non 
+cambia, mentre $ q \to i q $, perciò possiamo scrivere $ q^2 = \frac{2m\abs{E - V_0}}{\hbar^2} $ e la funzione d'onda nelle 3 regioni diventa
+\begin{align*}
+  \psi(x) &= A e^{ikx} + B e^{-ikx} \qquad \abs{x} < b
+  \\
+  \psi(x) &= C_1 e^{-qx} + D_1 e^{qx} \qquad x < -b
+  \\
+  \psi(x) &= C_2 e^{-qx} + D_2 e^{qx} \qquad x > b \;.
+\end{align*}
+Le condizioni da imporre sono le stesse di prima cioè la continuità di $ \psi $ e $ \psi' $ nei punti $ \pm b $ e anche che siano limitate, per cui 
+serve 
+\begin{align*}
+  C_1 = D_2 = 0 \quad \implies \quad \psi(x) = 
+  \begin{cases}
+    A e^{ikx} + B e^{-ikx} \qquad &\abs{x} < b \\
+    D_1 e^{qx} \phantom{+ B e^{-ikx}} \qquad &x < -b \\
+    C_2 e^{-qx} \phantom{+ B e^{-ikx}} \qquad &x > b \;.
+  \end{cases}
+\end{align*}
+Le condizioni di continuità sono 
+\begin{equation*}
+  \setlength{\arraycolsep}{3pt}
+  \renewcommand{\arraystretch}{1.22}
+  \begin{cases}
+    A e^{ikb} + B e^{-ikb}       &= C_2 e^{-qb}    \\
+    ikA e^{ikb} - ikB e^{-ikb}   &= -q C_2 e^{-qb} \\
+    A e^{-ikb} + B e^{ikb}       &= D_1 e^{-qb}    \\
+    ikA e^{-ikb} - ikB e^{ikb}   &= q D_1 e^{-qb}
+  \end{cases}
+  \implies
+  \begin{pmatrix}
+    e^{ikb}      & e^{-ikb}      & -e^{-qb}   & 0           \\
+    ik\,e^{ikb}  & -ik\,e^{-ikb} & q\,e^{-qb} & 0           \\
+    e^{-ikb}     & e^{ikb}       & 0          & -e^{-qb}    \\
+    ik\,e^{-ikb} & -ik\,e^{ikb}  & 0          & -q\,e^{-qb}
+  \end{pmatrix}
+  \begin{pmatrix} A \\ B \\ C_2 \\ D_1 \end{pmatrix}
+  = 0
+\end{equation*}
+ed essendo un sistema omogeneo la condizione che dobbiamo richiedere affinché ci siano soluzioni non banali è che il determinante della matrice 
+$ P $ sia nullo, per cui 
+\begin{align*}
+  0 = \det P = 4i\,e^{-2qb}\,\big(q\cos kb - k\sin kb\big)\big(k\cos kb + q\sin kb\big) \;.
+\end{align*}
+Le due condizioni che devono essere rispettate sono 
+\begin{align*}
+  k \tan (kb) = q \quad \text{e} \quad k \cot (kb) = -q \;,
+\end{align*}
+dato che $ k^2 + q^2 = \frac{2mV_0}{\hbar^2} $ è utile passare alle variabili adimensionali $ \xi = kb, \eta = qb $ e ottenere il sistema di equazioni 
+\begin{align*}
+    \begin{cases}
+    \DS\xi^2 + \eta^2 = R^2 = \frac{2mV_0 b^2}{\hbar^2} 
+    \\
+    \xi \tan \xi = \eta 
+    \\
+    \xi \cot \xi = -\eta
+  \end{cases}
+\end{align*}
+le cui soluzioni sono date dalle intersezioni fra la circonferenza e la tangente e cotangente come si può osservare in figura 
+\ref{fig:buca-finita-grafica}. 
+\input{build/figure/buca-finita-spettro-discreto.tex}
 
+Possiamo concludere che lo spettro è discreto e gli autovalori $ E_n $ si ottengono dalle ascisse delle intersezioni come 
+\begin{align*}
+  E_n = \frac{ \hbar^2 \, \xi_n^2}{2mb^2}
+\end{align*}
+inoltre il numero di stati ammessi è sempre $ \geq 1 $ e corrisponde ai multipli di $ \pi/2 $ attraversati da $ R $, per cui 
+\begin{align*}
+  N_{\text{stati}} = \left\lceil \frac{2 \,R}\pi \right\rceil\,.
+\end{align*}
 
 
 
