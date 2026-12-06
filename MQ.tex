@@ -2442,7 +2442,7 @@ ovvero i polinomi di Hermite sono i coefficienti dello sviluppo in Taylor di $ G
   % = (-1)^N e^{q^2}  \frac{d^N}{dq^N}  \left. e^{}
 \end{align*}
 
-\section{Buca di potenziale}
+\section{Buca di potenziale finita}
 
 Il problema della particella in una buca di potenziale 1D è caratterizzato dalla seguente hamiltoniana 
 \begin{align*}
@@ -2638,9 +2638,54 @@ Possiamo concludere che lo spettro è discreto e gli autovalori $ E_n $ si otten
 \end{align*}
 inoltre il numero di stati ammessi è sempre $ \geq 1 $ e corrisponde ai multipli di $ \pi/2 $ attraversati da $ R $, per cui 
 \begin{align*}
-  N_{\text{stati}} = \left\lceil \frac{2 \,R}\pi \right\rceil\,.
+  N_{\text{stati}}(R) = \left\lceil \frac{2 \,R}\pi \right\rceil\,.
 \end{align*}
 
+\section{Buca di potenziale infinita}
+
+Per studiare questo problema basta prendere il limite per $ V_0 \to \infty $ della buca di potenziale finita. Questo limite ci porta a 
+$ q \to \infty $ e quindi nelle regioni $ \abs{x} > b $ la funzione d'onda è infinitamente soppressa, per cui abbiamo 
+\begin{align*}
+  \psi(x) = 
+  \begin{cases}
+    A e^{ikx} + B e^{-ikx} \quad &\abs{x} < b
+    \\
+    0 &\text{altrimenti}\;.
+  \end{cases}
+\end{align*}
+Le condizioni da imporre sono solo la continuità di $ \psi $ in $ \pm b $, ma dato che fuori dall'intervallo è $ 0 $ allora serve $ \psi(\pm b) = 0 $, 
+il che porta a 
+\begin{align*}
+  \begin{pmatrix}
+    e^{ikb} & e^{-ikb} \\
+    e^{-ikb} & e^{ikb}
+  \end{pmatrix}
+  \begin{pmatrix}
+    A \\ B
+  \end{pmatrix}
+  = 0
+\end{align*}
+e per avere soluzioni non banali serve 
+\begin{align*}
+  0 = \det M = e^{2ikb} - e^{2ikb} = 2i \sin(2kb) \implies k = \frac{n\pi}{2b}\;,
+\end{align*}
+di conseguenza lo spettro è discreto e le energie possibili sono 
+\begin{align*}
+  E_n = \frac{ n^2 \pi^2 \hbar^2}{8 m b^2}\;.
+\end{align*}
+Sostituendo queste energie nelle condizioni al bordo troviamo che 
+\begin{align*}
+  A = (-1)^{n+1} B
+\end{align*}
+da cui si nota che se $ n $ è dispari allora viene selezionata la soluzione di tipo pari, e viceversa per $ n $ pari, e imponendo anche la normalizzazione 
+si ottiene 
+\begin{align*}
+  \psi_n(x) = \frac1{\sqrt{b}}
+  \begin{cases}
+    \DS\cos\left( \frac{n\pi \,x}{2b} \right) \quad &n \; \text{dispari}\\
+    \DS\sin\left( \frac{n\pi \,x}{2b} \right) &n \; \text{pari}\;.
+  \end{cases}
+\end{align*}
 
 
 
