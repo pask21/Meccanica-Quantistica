@@ -1549,6 +1549,87 @@ analitica che cercavamo per il propagatore si scrive nella forma elegante
   G(x,t; x_0,t_0) = \int e^{ i S[x(t)] /\hbar } \,d[x(t)] \;.
 \end{align*}
 
+\subsection{Limite classico}
+
+L'integrale sui cammini si presta bene ad analizzare il cosiddetto \textit{limite classico} che si trova valutando il limite $ \hbar \to 0 $, 
+o più correttamente $ S \gg \hbar $. Infatti, ragionando in modo qualitativo, possiamo scrivere 
+\begin{align*}
+  S[x_{cl} + \eta] = S_{cl} + \frac{\delta^2}2 S[\eta] + O(\eta^3) 
+\end{align*}
+dove $ x_{cl} $ è la traiettoria classica, in questo modo i contributi vicino al cammino stazionario ($ \delta S[\eta] = 0 $) si sommano in modo coerente, 
+mentre quelli perturbativi ($ \delta S[\eta] \neq 0 $) fanno interferenza distruttiva. Pertanto questo limite recupera il principio di azione stazionaria, 
+ma questo spiega soltanto che l'ampiezza di probabilità si concentra attorno alla traiettoria classica, non ci 
+restituisce l'esito ben definito delle misure classiche.
+
+Inoltre è importante comprendere che la formulazione tramite integrale sui cammini non dice assolutamente che la particella percorre tutte le traiettorie 
+possibili fra punto iniziale e finale, infatti mettere un detector su un cammino farebbe perdere la coerenza quantomeccanica. Dice soltanto che per 
+trovare le ampiezze il conto che dobbiamo fare è questo.
+
+\subsection{Tempo immaginario e meccanica statistica}
+
+In questa sezione introduciamo il legame con la meccanica statistica quantistica. Possiamo scrivere il propagatore inserendo una identità nella 
+base degli autostati dell'hamiltoniana, cioè 
+\begin{align*}
+  G(x,t;x_0, t_0) &= \b{x} e^{-i H (t - t_0)} \k{x_0} = \b{x} e^{-i H (t - t_0)} \left( \sum_n \k{n}\b{n} \right) \k{x_0} 
+  \\
+  &= \sum_n \b{x} e^{-i H (t - t_0)} \k{n} \bk{n | x_0} = \sum_n e^{-i E_n (t - t_0)} \psi_n(x) \psi^*_n(x_0)
+\end{align*}
+dove $ \psi_n $ sono le autofunzioni nella rappresentazione delle coordinate. Se adesso sostituiamo $ t = -i \hbar \beta $ dove $ \beta = \frac1{k_b T} $ 
+è il fattore di Boltzmann si ottiene 
+\begin{align*}
+  G(x, -i\hbar\beta; x_0,0) = \sum_n e^{-\beta E_n} \psi_n(x) \psi_n^*(x_0) = \b{x} \left( \sum_n e^{-\beta E_n}  \k{n}\b{n} \right)\k{x_0} = \rho_{x x_0}
+\end{align*}
+che sono quindi gli elementi di matrice dell'operatore $ \rho $, che rappresenta la matrice densità di un ensemble canonico in equilibrio termico a 
+temperatura $ T $. Si può obiettare che in realtà $ \rho $ non sia una matrice densità dato che non ha traccia uguale a $ 1 $, tuttavia è un abuso di 
+notazione comune nella materia e la sua traccia vale 
+\begin{align*}
+  \Tr \rho = \sum_{n} e^{-\beta E_n} = Z
+\end{align*}
+ovvero la funzione di partizione del sistema. La questione del tempo immaginario è dovuta soltanto a un prolungamento analitico del propagatore, che 
+ci permette di usare i risultati della meccanica statistica per calcolare medie utili.
+% {Particella libera:
+% \begin{align*}
+%   S = \int_{t_0}^t \frac{m}2 \dot{x}^2  \,dt'
+% \end{align*}
+
+% Oscillatore armonico:
+% \begin{align*}
+%   S = \int_{t_0}^t \frac{m}2 \dot{x}^2 - \frac{m \omega^2 \,x^2}2  \,dt'
+% \end{align*}
+
+% \begin{align*}
+%   \sqrt{\frac{m}{2\pi \hbar i}} \sqrt{\frac{\omega}{\sin\left( \omega (t - t_0) \right)}} 
+%   \exp\left\{ \frac{i \sin \omega}{2\hbar \sin \left( \omega (t - t_0) \right)} 
+%   \left[ (\dot{x}^2 + x_0^2) \cos \left( \omega (t - t_0) - 2\dot{x}x_0\right) \right]\right\}
+% \end{align*}
+
+% Paradigma di Gibbs: un sistema all'equilibrio termico non si può descrivere da uno stato puro
+% \begin{align*}
+%   \rho = \frac{ \sum_n e^{-\beta E_n} \k{n} \b{n}}{\sum_n e^{-\beta E_n}}
+% \end{align*}
+% oscillatore in equilibrio termico alla temperatura $ T $. per vedere che è stazionario basta valutare 
+% \begin{align*}
+%   \dot{\rho} = \frac{i}\hbar [\rho, H] = 0
+% \end{align*}
+% dato che sono i proiettori sugli autostati. La funzione di partizione 
+% \begin{align*}
+%   Z = \sum_n e^{-\beta E_n} \implies \sc{H} = \der{ \log Z}{\beta} 
+% \end{align*}
+% Per uno oscillatore 
+% \begin{align*}
+%   Z = \sum_{n = 0}^\infty e^{-\beta \hbar \omega(n + \frac12)} = \frac1{2 \sinh \left( \frac{\beta \hbar \omega}2 \right)}
+% \end{align*}
+
+% \begin{align*}
+%   \rho = \frac{ \sum_n e^{-\beta E_n} \k{n} \b{n}}{\sum_n e^{-\beta E_n}} = \frac1Z \int \k{x'} \b{x'} e^{-\beta E_n} \k{n}\b{n} \k{x}\b{x}\,dx\,dx'
+%   \\
+%   = \frac1Z \int \k{x'} \rho_{x' x} \b{x} \, dx \, dx'
+% \end{align*}
+% ma 
+% \begin{align*}
+%   \b{x'} e^{-\beta E_n} \k{n}\b{n} \k{x} = \b{x'} e^{-\beta H} \k{x} = G(x', x_0) \bigg|_{\beta = i (t - t_0)}
+% \end{align*}}
+
 
 \section{Spazio delle fasi}
 
