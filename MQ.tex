@@ -2768,6 +2768,43 @@ si ottiene
     \DS\sin\left( \frac{n\pi \,x}{2b} \right) &n \; \text{pari}\;.
   \end{cases}
 \end{align*}
+È utile scriverla in una forma più compatta senza stare a distinguere sulla parità di $ n $, per farlo basta considerare lo stesso problema traslato dove 
+il potenziale è $ 0 $ per $ 0 < x < 2b $ e $ +\infty $ fuori. La funzione 
+\begin{align*}
+  \psi_n(x) = \frac{1}{\sqrt{b}} \sin\left( \frac{n\pi\, x}{2b} \right) 
+\end{align*}
+risolve l'equazione differenziale e le condizioni ai bordi, inoltre è un sistema ortonormale completo per lo spazio $ L^2(0,2b) $, pertanto 
+tutte le soluzioni all'equazione di Schrödinger stazionaria si scrivono come combinazione lineare delle $ \psi_n $. Prendendo queste soluzioni e 
+traslandole di $ +b $ si ottiene 
+\begin{align*}
+  \psi_n(x) = \frac{1}{\sqrt{b}} \sin\left( \frac{n\pi\, (x + b)}{2b} \right) 
+\end{align*}
+che risolve il problema in $ [-b,b] $. 
+
+\subsection{Scatola tridimensionale} 
+
+Possiamo sfruttare il problema appena risolto per studiare il caso di un confinamento tridimensionale con il potenziale 
+\begin{align*}
+  V(x,y,z) = 
+  \begin{cases}
+    0 \qquad &\abs{x} < a , \abs{y} < b, \abs{z} < c \\
+    +\infty \qquad &\text{altrimenti}
+  \end{cases}
+\end{align*}
+ovvero una scatola $ \Omega = [-a,a]\times[-b,b]\times[-c,c] $. La funzione 
+\begin{align*}
+  \psi(x,y,z) = \frac1{\sqrt{abc}} \sin\left( \frac{n_x \pi (x + a)}{2a} \right) 
+                                   \sin\left( \frac{n_y \pi (y + b)}{2b} \right) 
+                                   \sin\left( \frac{n_z \pi (z + c)}{2c} \right)
+\end{align*}
+è il prodotto delle 3 funzioni d'onda ognuna soluzione del proprio problema unidimensionale, inoltre è un sistema ortonormale completo (\textit{cos}) 
+per lo spazio $ L^2(\Omega) $ per cui ogni stato stazionario si scrive come combinazione lineare delle $ \psi $. Il motivo per il quale sia un 
+sistema ortonormale completo è che $ L^2(I^3) \cong L^2(I)^{\otimes 3} $ e il prodotto tensore di \textit{cos} è un \textit{cos} per lo spazio prodotto.
+
+Gli autovalori dell'hamiltoniana sono 
+\begin{align*}
+  E_{n_x n_y n_z} = \frac{\pi^2 \hbar^2}{8m} \left( \frac{n_x^2}{a^2} + \frac{n_y^2}{b^2} + \frac{n_z^2}{c^2} \right)
+\end{align*}
 
 \section{Tunneling}
 
@@ -2821,8 +2858,6 @@ La riflettanza e la trasmittanza valgono
   = \left[\,1 + \frac{V_0^2\,\sinh^2(qa)}{4E\,(V_0 - E)}\,\right]^{-1}
 \end{align*}
 dove osserviamo quanto anticipato cioè che $ R < 1 $ e $ T > 0 $.
-
-
 
 
 \section{Potenziale radiale}
