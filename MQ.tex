@@ -2624,14 +2624,15 @@ e sono utili per risolvere il sistema, infatti essendo invertibili abbiamo
 \end{align*}
 e lo stesso calcolato in $ -b $ per gli altri coefficienti.
 La soluzione del sistema è data da 
-\begin{alignat*}{2}
-  C_2 &= \frac{2kq\,e^{-2iqb}}{\Delta}, &\qquad D_1 &= \frac{i\,(k^2-q^2)\sin(2kb)\,e^{-2iqb}}{\Delta},
-  \\
-  A &= \frac{q\,(k+q)\,e^{-i(k+q)b}}{\Delta}, &\qquad B &= \frac{q\,(k-q)\,e^{i(k-q)b}}{\Delta}\;,
-\end{alignat*}
-\begin{gather*}
-  \text{con} \qquad \Delta = 2kq\cos(2kb) - i\,(k^2+q^2)\sin(2kb) \;.
-\end{gather*}
+\begin{align*}
+  \begin{cases}
+    C_2 &= \dfrac{2kq\,e^{-2iqb}}{\Delta} \\
+    D_1 &= \dfrac{i\,(k^2-q^2)\sin(2kb)\,e^{-2iqb}}{\Delta} \\
+    A   &= \dfrac{q\,(k+q)\,e^{-i(k+q)b}}{\Delta} \\
+    B   &= \dfrac{q\,(k-q)\,e^{i(k-q)b}}{\Delta} \;,
+  \end{cases}
+  \quad\text{con}\quad \Delta = 2kq\cos(2kb) - i\,(k^2+q^2)\sin(2kb)
+\end{align*}
 È interessante calcolare la riflettanza e la trasmittanza che sono definiti come 
 \begin{align*}
   R = \frac{\abs{D_1}^2}{\abs{C_1}^2} \quad , \quad T = \frac{\abs{C_2}^2}{\abs{C_1}^2}
@@ -2767,6 +2768,60 @@ si ottiene
     \DS\sin\left( \frac{n\pi \,x}{2b} \right) &n \; \text{pari}\;.
   \end{cases}
 \end{align*}
+
+\section{Tunneling}
+
+Consideriamo la barriera di potenziale rettangolare definita come 
+\begin{align*}
+  V(x) = 
+  \begin{cases}
+    \DS 0 \qquad &x < 0 \phantom{ < a} \quad \text{regione 1} \\
+    \DS V_0 > 0   &0 < x < a \quad \text{regione 2} \\
+    \DS 0     &x > a \phantom{ < a}\quad \text{regione 3}\;.
+  \end{cases}
+\end{align*}
+Il caso fisicamente più interessante è quello in cui $ E < V_0 $, dove classicamente ci aspetteremmo che il coefficiente di riflessione sia $ R = 1 $ 
+e quello di trasmissione $ T = 0 $, tuttavia vedremo che questo in meccanica quantistica non è più vero.
+
+La soluzione delle equazioni per gli autostati dell'hamiltoniana nelle 3 regioni porta alle seguenti funzioni d'onda:
+\begin{align*}
+  \psi_1(x) &= A_1 e^{ikx} + B_1 e^{-ikx} \qquad x < 0
+  \\
+  \psi_2(x) &= C e^{qx} + D e^{-qx} \qquad 0 < x < a 
+  \\
+  \psi_3(x) &= A_2 e^{ikx} + B_2 e^{-ikx} \qquad x > a \;,
+  \\
+  \text{con } &\quad k^2 = \frac{2mE}{\hbar^2} \quad , \quad q^2 = \frac{2m \abs{E - V_0}}{\hbar^2}\;.
+\end{align*}
+Supponendo una particella che arriva da $ - \infty $ allora imponiamo $ A_1 = 1 $ (flusso entrante di particelle) e $ B_2 = 0 $ (nessuna particella da 
+destra), le condizioni di raccordo sono sempre la continuità di $ \psi(x) $ e $ \partial_x \psi(x) $. 
+\begin{align*}
+  &\begin{cases}
+    1 + B_1      &= C + D \\
+    ik - ik B_1  &= q C - q D \\
+    C e^{qa} + D e^{-qa} &= A_2 e^{ika} \\
+    qC e^{qa} - q D e^{-qa} &= ik A_2 e^{ika}
+  \end{cases}
+  \implies
+  \begin{cases}
+    B_1 &= \dfrac{(k^2 + q^2)\sinh(qa)}{\Delta} \\
+    C   &= \dfrac{ik\,(q + ik)\, e^{-qa}}{\Delta} \\
+    D   &= \dfrac{ik\,(q - ik)\, e^{qa}}{\Delta} \\
+    A_2 &= \dfrac{2ikq\, e^{-ika}}{\Delta}
+  \end{cases}
+  \\
+  \text{con} \quad & \Delta \equiv 2ikq \cosh(qa) + (k^2 - q^2)\sinh(qa) \;.
+\end{align*}
+La riflettanza e la trasmittanza valgono 
+\begin{align*}
+  R &= \abs{B_1}^2 = \frac{(k^2+q^2)^2 \sinh^2(qa)}{4k^2q^2 + (k^2+q^2)^2 \sinh^2(qa)} 
+  = \left[\,1 + \frac{4E\,(V_0 - E)}{V_0^2\,\sinh^2(qa)}\,\right]^{-1}
+  \\
+  T &= \abs{A_2}^2 = \frac{4k^2q^2}{4k^2q^2 + (k^2+q^2)^2 \sinh^2(qa)} 
+  = \left[\,1 + \frac{V_0^2\,\sinh^2(qa)}{4E\,(V_0 - E)}\,\right]^{-1}
+\end{align*}
+dove osserviamo quanto anticipato cioè che $ R < 1 $ e $ T > 0 $.
+
 
 
 
