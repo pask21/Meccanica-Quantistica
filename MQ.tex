@@ -1367,7 +1367,7 @@ diagonale, mentre l'operatore posizione diventa
 \end{align*}
 pertanto possiamo scrivere che 
 \begin{align*}
-  Q_\alpha = i \der{}{k_\alpha} = i \hbar \der{}{p_\alpha}.
+  Q_\alpha = i \der{}{k_\alpha} = i \hbar \der{}{p_\alpha} \implies \v{Q} = i \hbar \nabla_p\;.
 \end{align*}
 
 \section{Principio di indeterminazione}
@@ -2522,6 +2522,120 @@ ovvero i polinomi di Hermite sono i coefficienti dello sviluppo in Taylor di $ G
   H_N(q) = \frac{d^N}{ds^N} \left. \phB G(q,s) \right|_{s=0} = e^{q^2} \frac{d^N}{ds^N}  \left. e^{- (s - q)^2} \right|_{s=0}.
   % = (-1)^N e^{q^2}  \frac{d^N}{dq^N}  \left. e^{}
 \end{align*}
+
+Per riassumere riportiamo le autofunzioni dell'hamiltoniana $ H = \frac{p^2}{2m} + \frac{m\omega^2x^2}2 $ che sono
+\begin{align*}
+  \psi_n(x) = \frac{1}{\sqrt{2^n\, n!}} \left( \frac{m\omega}{\pi\hbar} \right)^{1/4} H_n(\gamma x)\, e^{-\gamma^2 x^2/2} 
+  \;, \quad\text{con} \quad \gamma = \sqrt{\frac{m\omega}{\hbar}}
+\end{align*}
+dove i polinomi di Hermite rispettano ($ \xi = \gamma x $)
+\begin{gather*}
+  H_n(\xi) = (-1)^n\, e^{\xi^2} \frac{d^n}{d\xi^n}\, e^{-\xi^2}\;,
+  \qquad
+  H_{n+1}(\xi) = 2\xi\, H_n(\xi) - H_n'(\xi)\;.
+\end{gather*}
+La relazione di ricorrenza riproduce l'azione di $\hat a^\dagger$ sul prefattore polinomiale, che in rappresentazione delle coordinate è l'operatore 
+differenziale
+\begin{align*}
+  \hat a^\dag = \frac{\xi - \partial_\xi}{\sqrt2} = \frac{\gamma^2x - \partial_x}{ \gamma\sqrt2} 
+  \implies \psi_n(x) = \frac1{\sqrt{n!}} (\hat a^\dag)^n \psi_0(x)
+\end{align*}
+I primi cinque livelli sono riportati in Tabella~\ref{tab:autofunzioni-oscillatore}.
+\begin{table}[htbp]
+  \centering
+  \renewcommand{\arraystretch}{1.6}
+  \begin{tabular}{@{} c c l l c @{}}
+    \toprule
+    $n$ & $E_n/\hbar\omega$ & $H_n(\xi)$
+      & $\psi_n(x) \big/ \bigl(N_0\, e^{-\xi^2/2}\bigr)$
+      & parità $(-1)^n$ \\
+    \midrule
+    0 & $\tfrac{1}{2}$ & $1$                      & $1$                                            & $+1$ \\
+    1 & $\tfrac{3}{2}$ & $2\xi$                   & $\sqrt{2}\,\xi$                                & $-1$ \\
+    2 & $\tfrac{5}{2}$ & $4\xi^2 - 2$             & $\tfrac{1}{\sqrt{2}}\,(2\xi^2 - 1)$            & $+1$ \\
+    3 & $\tfrac{7}{2}$ & $8\xi^3 - 12\xi$         & $\tfrac{1}{\sqrt{3}}\,(2\xi^3 - 3\xi)$         & $-1$ \\
+    4 & $\tfrac{9}{2}$ & $16\xi^4 - 48\xi^2 + 12$ & $\tfrac{1}{2\sqrt{6}}\,(4\xi^4 - 12\xi^2 + 3)$ & $+1$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Primi cinque autostati dell'oscillatore armonico, con
+    $\xi = \gamma x$ e $N_0 = (m\omega/\pi\hbar)^{1/4} = (\gamma^2 / \pi )^{1/4}$.
+    L'ultima colonna è l'autovalore dell'operatore di parità,
+    $\psi_n(-x) = (-1)^n\, \psi_n(x)$.}
+  \label{tab:autofunzioni-oscillatore}
+\end{table}
+
+Per ottenere le autofunzioni in rappresentazione delle $ p $ basta usare la relazione 
+\begin{align*}
+  \tilde \psi(p) = \frac1{\sqrt\hbar} \F\left[ \psi(x) \right]\left( \frac{p}\hbar \right)
+\end{align*}
+con la convenzione unitaria, cioè $ \F\left[ \psi \right](k) = \frac1{\sqrt{2\pi}} \int \psi e^{ikx}dx $, per cui il \textit{ground state} in 
+rappresentazione delle $ p $ vale 
+\begin{align*}
+  \tilde \psi_0(p) &= \frac1{\sqrt\hbar} \F\left[ N_0 e^{-\gamma^2 x^2/2} \right]\left( \frac{p}\hbar \right) 
+  = \frac{N_0}{\sqrt\hbar} \int_{-\infty}^{+\infty} e^{-\gamma^2 x^2/2} e^{i p x/\hbar}\,dx 
+  \\
+  &= \frac{N_0}{\sqrt{2\pi\hbar}}  \cdot \sqrt{\frac{2\pi}{\gamma^2}} e^{ -\frac{p^2}{2\hbar^2 \gamma^2}} 
+  = \left( \frac1{\pi\hbar^2 \gamma^2} \right)^{\frac14} \exp\left[ -\frac{p^2}{2\hbar^2 \gamma^2} \right]
+\end{align*}
+dove abbiamo usato $ \int e^{-ax^2 - bx}dx = \sqrt{\frac{\pi}a} e^{b^2/4a} $. In generale per tutte le autofunzioni $ \psi_n $ si può mostrare che 
+le funzioni di Hermite (polinomi per gaussiana) sono autofunzioni della trasformata di Fourier con autovalore $ (-i)^n $, questo significa che 
+$ \F[H_n(\xi) e^{-\xi^2/2}](k) = (-i)^n H_n(k) e^{-k^2/2} $, dunque abbiamo che 
+\begin{align*}
+  \tilde\psi_n(p)
+  = (-i)^n\left(\frac{1}{\pi m\omega\hbar}\right)^{1/4}\frac{1}{\sqrt{2^n n!}}\;H_n \left(\frac{p}{\sqrt{m\omega\hbar}}\right)e^{-p^2/2m\omega\hbar}\;.
+\end{align*}
+
+\subsection{Valori d'aspettazione}
+
+Calcoliamo alcuni valori d'aspettazione utili come $ \hat x, \hat x^2, \hat p, \hat p^2, \hat H $. Farlo analiticamente implica calcolare ogni volta 
+degli integrali che alla fine si riducono a integrali gaussiani, mentre in modo algebrico risparmiamo molto tempo con le relazioni inverse 
+\begin{align*}
+  \hat x = \frac{a + a^\dag}{\gamma\sqrt 2} 
+  \qquad
+  \hat p = \frac{\gamma \hbar}{i\sqrt 2} (a - a^\dag)\;.
+\end{align*}
+Per cui con i seguenti valori di aspettazione 
+\begin{gather*}
+  \bk{n | a | n} = \b{n} \sqrt n \k{n-1} = 0 \qquad \bk{n | a^\dag | n} = \b{n} \sqrt{n+1} \k{n+1} = 0
+  \\
+  \bk{n | aa^\dag | n} = n + 1 \qquad \bk{n | a^\dag a | n} = n
+\end{gather*}
+si ottiene che 
+\begin{align*}
+  \bk{n | \hat x | n} &= 0 = \bk{n | \hat p | n}
+  \\
+  \bk{n | \hat x^2 | n} &= \frac1{2\gamma^2} \bk{n | aa^\dag + a^\dag a | n} = \frac{\hbar}{m\omega} \left( n+\frac12 \right)
+  \\
+  \bk{n | \hat p^2 | n} &= \frac{-\hbar^2 \gamma^2}{2} \bk{n | -aa^\dag - a^\dag a | n} = m\omega \hbar \left( n+\frac12 \right)
+\end{align*}
+mentre per $ \hat H $ si ha banalmente $ \bk{n | \hat H | n} = E_n = \hbar \omega (n + 1/2) $, questi risultati sono riportati in 
+tabella \ref{tab:aspettazione-oscillatore}.
+\begin{table}[htbp]
+  \centering
+  \renewcommand{\arraystretch}{1.6}
+  \begin{tabular}{| c c c c c c |}
+    \toprule
+      & $\langle \hat x \rangle_n$
+      & $\langle \hat x^2 \rangle_n \big/ \bigl(\frac{\hbar}{m\omega}\bigr)$
+      & $\langle \hat p \rangle_n$
+      & $\langle \hat p^2 \rangle_n \big/ (m\omega\hbar)$
+      & $\langle \hat H \rangle_n \big/ (\hbar\omega)$ \\
+    \midrule
+    % $ n $ & 0 & $\tfrac{1}{2}$ & 0 & $\tfrac{1}{2}$ & $\tfrac{1}{2}$ \\
+    % 1 & 0 & $\tfrac{3}{2}$ & 0 & $\tfrac{3}{2}$ & $\tfrac{3}{2}$ \\
+    % 2 & 0 & $\tfrac{5}{2}$ & 0 & $\tfrac{5}{2}$ & $\tfrac{5}{2}$ \\
+    % 3 & 0 & $\tfrac{7}{2}$ & 0 & $\tfrac{7}{2}$ & $\tfrac{7}{2}$ \\
+    % 4 & 0 & $\tfrac{9}{2}$ & 0 & $\tfrac{9}{2}$ & $\tfrac{9}{2}$ \\
+    % \midrule
+    $\forall n$ & 0 & $n + \tfrac{1}{2}$ & 0 & $n + \tfrac{1}{2}$ & $n + \tfrac{1}{2}$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Valori di aspettazione $\langle \hat O \rangle_n = \langle n | \hat O | n \rangle$
+    negli autostati dell'oscillatore armonico. Le grandezze quadratiche sono espresse
+    nelle unità naturali $\hbar/m\omega$, $m\omega\hbar$ e $\hbar\omega$.}
+  \label{tab:aspettazione-oscillatore}
+\end{table}
+
 
 \section{Buca di potenziale finita}
 
