@@ -2489,7 +2489,80 @@ Più in generale per spin $ 1/2 $ si ha che
   e^{-i\theta\,\vers n\cdot\vec\sigma/2}=\cos\frac\theta2\,I-i(\vers n\cdot\vec\sigma)\sin\frac\theta2\;.
 \end{align*}
 
+La matrice di rotazione è strettamente legata con le armoniche sferiche infatti vale la relazione 
+\begin{align*}
+  Y^m_\ell(\theta, \vphi) = \sqrt{\frac{2\ell + 1}{4\pi}} D^{(\ell)}_{m,0}(\vphi, \theta, 0)^*\;,
+\end{align*}
+cioè a meno di coniugare e di un fattore le armoniche sferiche sono la prima colonna (secondo indice nullo) delle matrici di rotazione per $ j = \ell $ 
+intero, con i semi-interi non ci sarebbe la possibilità che $ m = 0 $. Questo legame è giustificato anche dal fatto che annullando un indice nella 
+matrice di rotazione allora gli angoli per cui ruota passano da tre a due.
+
+Consideriamo le rotazioni di $ 2\pi $, perché in meccanica classica lo spazio è sempre invariante sotto questo tipo di trasformazioni, mentre 
+in meccanica quantistica lo spazio di Hilbert non gode tutto di questa proprietà, infatti 
+\begin{align*}
+  \v{R}_z(2\pi) \k{j,m} = e^{-2\pi i J_z } \k{j,m} = e^{-2\pi i m } \k{j,m} = (-1)^{2j} \k{j,m}\,
+\end{align*}
+dove abbiamo ruotato intorno all'asse $ z $ per comodità ma si dimostra che ogni asse è equivalente. Pertanto se $ j $ è intero o semi-intero lo stato 
+è invariante o meno per rotazioni di $ 2\pi $, ma tutti gli apparati sperimentali rimangono invariati se li ruotiamo di $ 2\pi $, per cui possiamo 
+postulare che ogni osservabile $ A $ sia invariante sotto tale trasformazione, cioè 
+\begin{align*}
+  [\v{R}(2\pi), A] = 0\;.
+\end{align*}
+Questo non cambia il valore d'aspettazione di un osservabile in un certo stato che invece non è invariante, infatti sia $ U $ una trasformazione unitaria 
+e $ \k{\psi'} = U \k{\psi} \neq \k{\psi} $, allora 
+\begin{align*}
+  \bk{A}_{\psi'} = \bk{\psi' | A | \psi'} = \bk{\psi | U^\dag A U | \psi} = \bk{\psi | U^\dag U A | \psi} = \bk{\psi | A | \psi} = \bk{A}_\psi\;.
+\end{align*}
+Chiamiamo $ \k{+} $ un vettore invariante sotto rotazione di $ 2\pi $, cioè $ \v{R}(2\pi) \k{+} = \k{+} $, e $ \k{-} $ tale che 
+$ \v{R}(2\pi) \k{-} = \k{-} $, che corrispondo quindi a valori di $ j $ intero e semi-intero. Con il postulato di invarianza sotto rotazione di $ 2\pi $ 
+abbiamo che 
+\begin{align*}
+  \bk{ + | A | -} = \bk{ + | \v{R}(2\pi) A | -} = \bk{ + |A \v{R}(2\pi)| -} = - \bk{ + | A | -}
+\end{align*}
+e quindi necessariamente $ \bk{ + | A | -} = 0 $ per ogni osservabile. Questa proprietà di ogni osservabile è detta \textit{regola di superselezione} 
+\footnote{Anche il problema delle particelle identiche porta a una regola di superselezione, tuttavia il legame fra le due è il teorema di spin-statistica 
+che si dimostra nella teoria di campo quantistica, in meccanica quantistica rimane un postulato.} 
+(super perché vale per ogni osservabile) e comporta che uno stato che sia sovrapposizione di stati $ \k{+} $ con stati $ \k{-} $ come 
+\begin{align*}
+  \k{\psi} = \k{+} + e^{i \vphi} \k{-} 
+\end{align*}
+sia indistinguibile al variare della fase $ \vphi $. Questo si vede da 
+\begin{align*}
+  \bk{\psi | A | \psi} = \bk{ + | A | +} + \bk{- | A | -} + e^{i\vphi} \bk{+ | A | -} + e^{-i\vphi} \bk{- | A | +} = \bk{ + | A | +} + \bk{- | A | -}
+\end{align*}
+e in generale per uno stato non puro $ \rho = \sum_{ij} \rho_{ij} \k{i}\b{j} $ gli elementi di matrice di un qualsiasi osservabile sono 
+\begin{align*}
+  \rho = 
+  \left(
+    \begin{array}{c|c}
+      \rho_{++} & \rho_{+-} \\ \hline
+      \rho_{-+} & \rho_{--}
+    \end{array}
+  \right)
+  \qquad A = 
+  \left(
+    \begin{array}{c|c}
+      A_{++} & 0 \\ \hline
+      0 & A_{--}
+    \end{array}
+  \right)
+\end{align*}
+portando sempre a $ \bk{A} = \Tr(\rho A) = \Tr(\rho_{++} A_{++}) + \Tr(\rho_{--} A_{--}) $. Concludiamo che la fase relativa tra due stati $ \k{+} $ 
+e $ \k{-} $ non è osservabile.
+
 \section{Composizione di momenti angolari}
+
+Consideriamo ora un sistema formato da due componenti con gradi di libertà angolari $ \v{J}^{(1)} $ e $ \v{J}^{(2)} $, questi possono essere sia 
+il momento angolare orbitale di due particelle sia il momento angolare di una con il suo spin. Lo spazio di Hilbert è il prodotto dei due 
+$ \H = \H_{j_1} \otimes \H_{j_2} $ che ha quindi dimensione $ \dim \H = (2j_1 + 1)(2j_2 + 1) $, e l'operatore momento angolare totale si scrive 
+\begin{align*}
+  \v{J} = \v{J}^{(1)} \otimes I + I \otimes \v{J}^{(2)} \longrightarrow \v{J} = \v{J}^{(1)} + \v{J}^{(2)}
+\end{align*}
+con un piccolo abuso di notazione. La prima base che ci viene in mente per questo spazio è il prodotto 
+\begin{align*}
+  \k{j_1,j_2, m_1, m_2} = \k{j_1, m_1}^{(1)} \k{j_2, m_2}^{(2)}
+\end{align*}
+che diagonalizza gli operatori $ J_{(1)}^2, J_{(2)}^2, J_{(1)}^z, J_{(2)}^z $, tuttavia 
 
 \section{Teorema di Wigner-Echart}
 
