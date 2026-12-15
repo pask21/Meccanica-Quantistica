@@ -2562,7 +2562,26 @@ con un piccolo abuso di notazione. La prima base che ci viene in mente per quest
 \begin{align*}
   \k{j_1,j_2, m_1, m_2} = \k{j_1, m_1}^{(1)} \k{j_2, m_2}^{(2)}
 \end{align*}
-che diagonalizza gli operatori $ J_{(1)}^2, J_{(2)}^2, J_{(1)}^z, J_{(2)}^z $, tuttavia 
+che diagonalizza gli operatori $ J_{(1)}^2, J_{(2)}^2, J_{(1)}^z, J_{(2)}^z $, tuttavia è utile trovare una base formata dagli autovettori 
+dell'operatore momento angolare totale al quadrato $ {J}^2 $, questo perché per una hamiltoniana che dipende dalla orientazione relativa abbiamo 
+che $ J^2 $ è conservato. Chiaramente $ J^2 $ da solo non basta perché ogni suo autovalore ha degenerazione $ 2J + 1 $, quindi si sceglie la componente 
+$ J_z = J_z^{(1)} + J_z^{(2)} $. Applicando $ J_z $ si ha 
+\begin{align*}
+  J_z \k{j_1,j_2, m_1, m_2} = \hbar\left( m_1 + m_2 \right) \k{j_1,j_2, m_1, m_2} 
+\end{align*}
+pertanto $ \k{j_1,j_2, m_1, m_2} $ è autovettore di $ J_z $ con autovalore $ \hbar M \coloneq \hbar (m_1 + m_2) $. Per gli autovalori di $ J^2 $ 
+sappiamo che rispetta $ [J_\alpha, J_\beta] = \eps_{\alpha \beta \gamma} J_\gamma $ pertanto sono della forma $ \hbar^2 J(J+1) $. In base alla 
+degenerazione delle coppie $ (m_1,m_2) $ che danno la stessa somma $ M $, possiamo trovare il valore di $ J $ che tramite la degenerazione $ 2J + 1 $ 
+da il numero di stati. La base accoppiata che scegliamo per descrivere il sistema è quindi $ \k{j_1j_2 J M} $, e i coefficienti che legano il cambio di 
+base sono detti  \textit{coefficienti di Clebsch-Gordan} (CG). La trasformazione si scrive 
+\begin{align*}
+  \k{j_1j_2JM} = \sum_{m_1m_2}\k{j_1j_2m_1m_2} \bk{j_1j_2m_1m_2 |j_1j_2JM }\;,
+\end{align*}
+con i coefficienti CG $ \bk{j_1j_2m_1m_2 |j_1j_2JM } = ( j_1j_2m_1m_2 | JM ) $, che è possibile mostrare che si possono scegliere tutti reali.
+La relazione inversa si scrive 
+\begin{align*}
+  \k{j_1j_2m_1m_2} = \sum_{JM}\k{j_1j_2JM} \bk{j_1j_2m_1m_2 |j_1j_2JM }\;,
+\end{align*}
 
 \section{Teorema di Wigner-Echart}
 
