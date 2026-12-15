@@ -2153,9 +2153,11 @@ Riportiamo di seguito le matrici di $ J_x $ e $ J_y $.
 \newcommand{\bordLR}[1]{\multicolumn{1}{|c|}{#1}}
 \renewcommand{\arraystretch}{1.9}
 \setlength{\arraycolsep}{3pt}
-\begin{array}{rr*{10}{w{c}{1.6em}}cr*{10}{w{c}{2.2em}}}
+\begin{array}{rr*{10}{w{c}{1.6em}}cr*{10}{w{c}{2.2em}}} \label{tab: matrici Jx Jy}
   & & \multicolumn{10}{c}{J_x/\hbar} & \hspace{2.5em} & & \multicolumn{10}{c}{J_y/\hbar} \\
-  & m= & 0\rlap{;} & \frac12\rlap{,} & -\frac12\rlap{;} & 1\rlap{,} & 0\rlap{,} & -1\rlap{;} & \frac32\rlap{,} & \frac12\rlap{,} & -\frac12\rlap{,} & -\frac32 & & m= & 0\rlap{;} & \frac12\rlap{,} & -\frac12\rlap{;} & 1\rlap{,} & 0\rlap{,} & -1\rlap{;} & \frac32\rlap{,} & \frac12\rlap{,} & -\frac12\rlap{,} & -\frac32 \\
+  & m= & 0\rlap{;} & \frac12\rlap{,} & -\frac12\rlap{;} & 1\rlap{,} & 0\rlap{,} & -1\rlap{;} & \frac32\rlap{,} & \frac12\rlap{,} & -\frac12\rlap{,} 
+  & -\frac32 & & m= & 0\rlap{;} & \frac12\rlap{,} & -\frac12\rlap{;} & 1\rlap{,} & 0\rlap{,} & -1\rlap{;} & \frac32\rlap{,} & \frac12\rlap{,} 
+  & -\frac12\rlap{,} & -\frac32 \\
   \cline{3-12} \cline{15-24}
   j'=0,\ m'= & 0
     & \bordLR{0} &  &  &  &  &  &  &  &  & 
@@ -2230,7 +2232,8 @@ $}
 
 \section{Momento angolare orbitale}
 
-Consideriamo il caso in cui il momento angolare sia solo quello orbitale, quindi $ \v{S} = 0 $ e perciò 
+Consideriamo il caso in cui lo spazio di Hilbert sia $ \H = L^2(\R^3) $, in questo caso gli operatori $ \v{Q}, \v{P} $ formano un set irriducibile per 
+cui riescono a descrivere completamente lo spazio, dunque il momento angolare è forzato a essere  
 \begin{align*}
   \v{J} = \v{Q} \times \v{P} \eqcolon \v{L}.
 \end{align*}
@@ -2326,6 +2329,165 @@ dove la parte radiale si ottiene tramite prodotto scalare (dello spazio $ L^2(S^
 
 \section{Spin}
 
+Consideriamo il caso in cui lo spazio di Hilbert sia $ \H = L^2(\R^3) \otimes \mathcal{K} $, in base allo spazio $ \mathcal{K} $ si aggiungono 
+altri gradi di libertà, nel caso $ \mathcal K = \C^n $ abbiamo aggiunto un grado di libertà interno con $ n = \dim \mathcal K $ discreti. 
+Per $ \dim \mathcal K = 1 $ si ha il caso precedente la funzione d'onda si dice \textit{a una componente} e il 
+set $ \{\v{Q}, \v{P}\} $ è irriducibile (anche perché un solo numero complesso sarebbe solo una fase per il nostro stato normalizzato). Con 
+$ \mathcal K = \C^n $ la funzione d'onda è rappresentabile come un vettore di funzioni d'onda $ L^2(\R^3) $ cioè 
+\begin{align*}
+  \Psi(\v{x}) = 
+  \begin{pmatrix}
+    \psi_1(\v{x}) \\
+    \psi_1(\v{x}) \\
+    \vdots \\
+    \psi_n(\v{x})
+  \end{pmatrix}
+\end{align*}
+e quindi la il set di operatori $ \{\v{Q}, \v{P}\} $ non è più irriducibile, questo si può anche vedere dal fatto che una rotazione generica in 
+$ \H = L^2(\R^3) \otimes \C^n $ è composta da una rotazione spaziale in $ \R^3 $ e una rotazione delle componenti di $ \Psi $. Tale rotazione 
+(trasformazione unitaria) si scrive come 
+\begin{align*}
+  \v{R}_n(\theta) = e^{i \theta \v{n \cdot L} /\hbar} D_n(\theta) 
+\end{align*}
+dove i due fattori commutano perché agiscono su spazi diversi. Dato che entrambe devono essere unitarie si ha che $ D_n $ è esprimibile come 
+\begin{align*}
+  D_n(\theta) = e^{i \v{n \cdot S} /\hbar }
+\end{align*}
+dove il generatore $ \v{S} $ è detto \textit{vettore di spin}. Il generatore dell'intera rotazione, cioè il momento angolare totale, si riscrive come 
+somma dei due generatori che tuttavia agiscono su spazi diversi per cui 
+\begin{align*}
+  \v{J} = \v{Q \times P} \otimes I + I \otimes \v{S} \longrightarrow \v{J} = \v{Q \times P} + \v{S}
+\end{align*}
+con un piccolo abuso di notazione.
+
+Le componenti del vettore di spin $ \v S $ si comportano proprio come quelle di $ \v{J} $, in particolare rispettano la relazione 
+$ [S_\alpha, S_\beta] = i\hbar \eps_{\alpha \beta \gamma} S_\gamma $, per cui eredita tutte le implicazioni ottenute dall'algebra di $ \v{J} $. 
+Le riportiamo come 
+\begin{align*}
+  S^2 \k{s,m} = \hbar^2 s (s+1) \k{s,m} \qquad S_z \k{s,m} = \hbar m \k{s,m}
+\end{align*}
+con $ m = -s, -s + 1, \dots, s-1, s $, dove $ s $ può essere intero o semi-intero.
+Proprio come per $ j $, il valore di $ s $ è fissato dalla particella (dal sistema), questo perché ipotizziamo che il set $ \{\v{S}\} $ sia irriducibile 
+per $ \H_{spin} = \C^n $, ma allora l'operatore $ S^2 $ che commuta con tutti gli $ S_i $ deve essere un multiplo dell'identità per il lemma di Schur, 
+quindi 
+\begin{align*}
+  S^2 = \hbar^2 s (s+1) I\;.
+\end{align*}
+Dunque $ S^2 $ ha un unico autospazio che deve coincidere necessariamente con l'intero spazio di Hilbert interno $ \H_{spin} $, per cui otteniamo che la 
+dimensione è proprio la degenerazione dell'autovalore $ s $, ovvero i possibili valori di $ m $ che sono 
+\begin{align*}
+  \dim H_{spin} = \sum_{m = -s}^s m = 2s+1 = n \;.
+\end{align*}
+Dato che $ s $ è fisso possiamo studiare alcuni casi.
+
+\subsection{Spin 1/2}
+
+Il primo caso non banale è quello in cui $ s = 1/2 $ e dunque $ m = 1, -1 $, nella base $ \k{s,m} $ gli operatori $ (S_x,S_y,S_z) $ si ottengono come 
+fatto per $ (J_x,J_y,J_z) $ dalle matrici \eqref{tab: matrici Jx Jy}, per cui riportiamo 
+\begin{align*}
+  S_i = \frac{\hbar}2 \sigma_i \implies \v{S} = \frac\hbar2 \vec{\sigma}
+\end{align*}
+dove $ \sigma_i $ sono le matrici di Pauli. L'operatore corrisponende allo spin in una direzione 
+$ \vers{n} = (\sin \theta \cos \theta, \sin \theta \sin \varphi, \cos \theta) $ è $ \vers n \cdot \v S = \frac\hbar2 \vers n \cdot \vec \sigma $ cioè 
+\begin{align*}
+  \vers n \cdot \vec \sigma = 
+  \begin{pmatrix}
+    \DS\cos \theta & \sin \theta e^{-i\varphi} \\
+    \DS\sin \theta e^{i\varphi} & -\cos \theta
+  \end{pmatrix}
+\end{align*}
+che ha autovalori $ +1, -1 $ e autovettori normalizzati 
+\begin{align*}
+  \begin{pmatrix}
+    \DS\cos (\theta/2) e^{-i\varphi/2} \\
+    \DS\sin (\theta/2) e^{i\varphi/2}
+  \end{pmatrix}
+  \qquad
+  \begin{pmatrix}
+    \DS-\sin (\theta/2) e^{-i\varphi/2} \\
+    \DS\cos (\theta/2) e^{i\varphi/2}
+  \end{pmatrix}\;.
+\end{align*}
+
+\subsection{Spin 1}
+
+Per $ s = 1 $ gli operatori $ S_i $ nella base $ \k{s,m} $ sono matrici di lato $ 2s + 1 = 3 $ e sono 
+\begin{align*}
+S_x &= \frac{\hbar}{\sqrt{2}}
+  \begin{pmatrix}
+  0 & 1 & 0 \\
+  1 & 0 & 1 \\
+  0 & 1 & 0
+  \end{pmatrix}, &
+  S_y &= \frac{\hbar}{\sqrt{2}}
+  \begin{pmatrix}
+  0 & -i & 0 \\
+  i & 0 & -i \\
+  0 & i & 0
+  \end{pmatrix}, &
+  S_z &= \hbar
+  \begin{pmatrix}
+  1 & 0 & 0 \\
+  0 & 0 & 0 \\
+  0 & 0 & -1
+  \end{pmatrix}\;.
+\end{align*}
+
+\section{Rotazioni finite}
+
+Fino a ora ci sia occupati di generatori delle rotazioni infinitesime, ora vogliamo studiare come si comporta un sistema sotto delle rotazioni finite.
+Per descrivere le rotazioni nello spazio è utile esprimerle in termini degli \textit{angoli di Eulero}. Una rotazione generica si ottiene come 
+composizione di tre rotazioni per ognuno di questi angoli come 
+\begin{align*}
+  \v{R}(\alpha, \beta, \gamma) = \v R_{z'}(\gamma) \v{R}_u(\beta) \v{R}_z(\alpha) = e^{-i \gamma J_{z'}} e^{-i \beta J_{u}} e^{-i \alpha J_{z}}
+\end{align*}
+tuttavia in questa forma sono presenti degli assi mobili. Esprimendola con gli assi fissi $ xyz $ la rotazione è 
+\begin{align*}
+  \v{R}(\alpha, \beta, \gamma) = \v R_{z}(\alpha) \v{R}_y(\beta) \v{R}_z(\gamma) = e^{-i \alpha J_{z}} e^{-i \beta J_{y}} e^{-i \gamma J_{z}}\;.
+\end{align*}
+
+Per capire come agiscono le rotazioni sulla base $ \k{j,m} $ dobbiamo calcolare gli elementi di matrice 
+\begin{align*}
+  \bk{j', m' | \v{R}(\alpha ,\beta ,\gamma) | j,m}\;,
+\end{align*}
+per farlo iniziamo mostrando che per $ j \neq j' $ sono nulli: le rotazioni commutano con $ J^2 $ (perché commuta con tutte le $ J_i $ che le generano) 
+quindi abbiamo 
+\begin{align*}
+  0 = \bk{j', m' | [R,J^2] | j,m} &= \bk{j', m' | RJ^2 | j,m} - \bk{j', m' | J^2 R | j,m} 
+  \\
+  &= \bk{j', m' | R | j,m} \left( j(j+1) - j'(j'+1) \right) 
+\end{align*}
+pertanto se $ j \neq j' $ allora $ \bk{j', m' | R | j,m} \propto \delta_{j'j} $. Dunque gli elementi di matrice si possono scrivere come
+\begin{align*}
+  \bk{j', m' | R | j,m} = \delta_{j'j} D_{m'm}^{(j)} (\alpha, \beta , \gamma)  
+\end{align*}
+dove 
+\begin{align*}
+  D_{m'm}^{(j)} (\alpha, \beta , \gamma) &= \bk{j', m' | e^{-i \alpha J_{z}} e^{-i \beta J_{y}} e^{-i \gamma J_{z}} | j,m} 
+  \\
+  &= e^{-i \alpha m'} \bk{jm' | e^{-i\beta J_y} | j,m} e^{-i\gamma m} = e^{-i(\alpha m' + \gamma m)} d_{m'm}^{(j)}(\beta)\;,
+\end{align*}
+grazie a questi elementi di matrice è possibile ricostruire dell'azione di una rotazione su uno stato $ \k{j,m} $ come 
+\begin{align*}
+  R\k{j,m} = \sum_{jj'mm'} \k{j'm'} \bk{j'm' | R | jm}  = \sum_{jj'mm'}  \k{j'm'} R^{j'j}_{m'm} = \sum_{jmm'} \k{jm'} D_{m'm}^{(j)}\;.
+\end{align*}
+I valori di $ d_{m'm}^{(j)}(\beta) $ sono tabulati per i valori che ci servono di $ j $, nel caso $ j = \frac12 $ è facile calcolarli dato che 
+$ J_y = \frac\hbar2 \sigma_y $ per cui vale la proprietà 
+\begin{align*}
+  e^{-i\beta J_y} = I \cos\left( \frac\beta2 \right) - i \sigma_y \sin \left( \frac\beta2 \right)
+\end{align*}
+e quindi la matrice è formata da 
+\begin{align*}
+  d^{\left( \frac12 \right)}(\beta) = 
+  \begin{pmatrix}
+    \cos \left( \frac\beta2 \right)  & -\sin \left( \frac\beta2 \right) \\
+    \sin \left( \frac\beta2 \right)  &  \cos \left( \frac\beta2 \right)
+  \end{pmatrix}\;.
+\end{align*}
+Più in generale per spin $ 1/2 $ si ha che 
+\begin{align*}
+  e^{-i\theta\,\vers n\cdot\vec\sigma/2}=\cos\frac\theta2\,I-i(\vers n\cdot\vec\sigma)\sin\frac\theta2\;.
+\end{align*}
 
 \section{Composizione di momenti angolari}
 
