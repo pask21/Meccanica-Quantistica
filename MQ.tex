@@ -778,13 +778,13 @@ con la massa e il resto delle quantità come il loro analogo classico, inoltre d
 \textit{operatore hamiltoniano}, sempre in analogia con il caso classico.
  
 \subsection{Serie di Dyson}
-Tramite il generatore dell'evoluzione temporale $ H $ avevamo ricavato che per uno stato puro valeva 
+Tramite il generatore dell'evoluzione temporale $ H $ avevamo ricavato che per uno stato valeva 
 \begin{align*}
   \frac{d}{dt} \k{\psi(t)} = - \frac{i}{\hbar} H \k{\psi(t)}
 \end{align*}
 e una soluzione con condizione iniziale $ \k{\psi(t_0)} $ è 
 \begin{align*}
-  \k{\psi(t)} = U(t) \k{\psi(t_0)}.
+  \k{\psi(t)} = U(t - t_0) \k{\psi(t_0)}.
 \end{align*}
 Adesso consideriamo il caso in cui il sistema non sia più invariante sotto traslazioni temporali, quindi la trasformazione temporale $ U $ non dipenderà
 più soltanto dalla distanza temporale $ t - t_0 $ fra stato iniziale e stato finale, ma da entrambi quindi $ U(t,t_0) $, e per tanto non è 
@@ -3317,7 +3317,7 @@ definiamo le seguenti grandezze:
 \begin{align*}
   r_B &= \frac{\hbar}{\mu c \alpha} \simeq \SI{0.5}{\text{Å}} \quad E_R = \frac12 \mu c^2 \alpha^2  \simeq \SI{13.6}{eV} 
   \\
-  p_B &= \mu c \alpha =  \frac\hbar{r_B} \quad T_B = \frac\hbar{E_B} \simeq \SI{e-17}{s}
+  p_B &= \mu c \alpha =  \frac\hbar{r_B} \quad T_B = \frac\hbar{2E_R} \simeq \SI{e-17}{s}
 \end{align*}
 fra cui il \textit{raggio di Bohr} $ r_B $ e la \textit{costante energetica di Rydberg} $ E_R $. La costante adimensionale $ \alpha $ è la 
 \textit{costante di struttura fine}, che vale lo stesso in tutti i sistemi di unità di misura cioè $ \alpha \simeq 1/137 $, tuttavia è definita in 
@@ -3378,27 +3378,272 @@ che sono $ 2\l +1 $. I valori di $ \l  $ vanno da $ 0 $ a $ n - 1 $ (quando $ \l
 \end{align*}
 
 Le autofunzioni $ L(\rho) $ descritte dai coefficienti $ a_\nu $ hanno grado $ n' = n - \l - 1 $ e sono i cosiddetti 
-\textit{polinomi di Laguerre generalizzati}: i polinomi di Laguerre $ L_{n'}(\rho) $ sono ottenibili con la formula 
+\textit{polinomi di Laguerre generalizzati}: i polinomi di Laguerre $ L_{k}(\rho) $ sono ottenibili con la formula 
 \begin{align*}
-  L_{n'}(\rho) = e^\rho \frac{d^{n'}}{d\rho^{n'}} \left( \rho^{n'} e^{-\rho} \right)
+  L_{k}(\rho) = e^\rho \frac{d^{k}}{d\rho^{k}} \left( \rho^{k} e^{-\rho} \right)
 \end{align*}
-mentre i polinomi di Laguerre generalizzati $ L_{n'}^s(\rho) $ si ricavano dai primi come 
+mentre i polinomi di Laguerre generalizzati $ L_{k}^s(\rho) $ si ricavano dai primi come 
 \begin{align*}
-  L_{n'}^s(\rho) = \frac{d^s}{d\rho^s} L_{n'}(\rho)
+  L_{k}^s(\rho) = \frac{d^s}{d\rho^s} L_{k}(\rho)
 \end{align*}
-e nel nostro caso $ s = 2\l + 1 $ (si ottiene comparando l'equazione \ref{eq: equazione per le autofunzioni L dell'atomo di idrogeno} con 
+e nel nostro caso $ s = 2\l + 1, k = n + \l $, portando a un polinomio di grado $ k - s = n - \l - 1 = n' $ 
+(si ottiene comparando l'equazione \ref{eq: equazione per le autofunzioni L dell'atomo di idrogeno} con 
 l'equazione che i polinomi di Laguerre generalizzati risolvono). Abbiamo dunque risolvo il problema e possiamo scrivere la funzione d'onda per 
 l'atomo di idrogeno:
 \begin{align*}
-  \psi_{n\l m}(r, \theta, \varphi) = - \sqrt{ \frac{4 (n - \l -1)!}{(n r_B)^3 n \, [(n+1)!]^3}}
+  \psi_{n\l m}(r, \theta, \varphi) = - \sqrt{ \frac{4 (n - \l -1)!}{(n r_B)^3 n \, [(n+\l)!]^3}}
   \; \rho^\l\, L_{n+\l}^{2\l + 1}(\rho)\, e^{- \rho/2}\, Y_\l^m(\theta,\varphi)
 \end{align*}
-dove $ \rho = \alpha r = 2r / n r_B $, e il coefficiente davanti è dovuto alla normalizzazione. 
+dove $ \rho = 2r / n r_B $, e il coefficiente davanti è dovuto alla normalizzazione. 
 Lo stato fondamentale $ \psi_{100} $ è semplicemente 
 \begin{align*}
-  \psi_{100}(r, \theta, \varphi) = \psi_{100}(r) = \sqrt{\pi r_B^3} \; e^{-r/r_B}\;.
+  \psi_{100}(r, \theta, \varphi) = \psi_{100}(r) = \frac1{\sqrt{\pi r_B^3}} \; e^{-r/r_B}\;.
 \end{align*}
 
 
+% Compitino di Meccanica Quantistica (Corso B) del 18 dicembre 2026
+\section{Compitino del 18 dicembre 2026}
+
+\subsection*{Problema 1}
+
+Si consideri un sistema di due qubits disaccoppiati, la cui Hamiltoniana è data da
+\begin{equation}
+	\hat H_{\mathrm{dis}} = \hat H_1 + \hat H_2\,, \qquad
+	\hat H_a = \alpha_a\, \hat s_a^{(1)}\,, \qquad
+	\hat s_a^{(k)} = \frac{\hbar}{2}\,\hat\sigma_a^{(k)}\,, \qquad
+	\alpha_1 = -\alpha_2 > 0\,,
+	\label{eq:comp18dic-Hdis}
+\end{equation}
+dove $\hat\sigma_a^{(k)}$ sono le matrici di Pauli associate a ciascun qubit $a = 1, 2$.
+
+\begin{enumerate}
+	\item Determinare lo spettro, cioè autovalori e autostati di $\hat H_{\mathrm{dis}}$.
+\end{enumerate}
+
+Indichiamo con $ \k{\pm} $ gli autovettori di $ \hat \sigma^x = \sigma^{(1)} $ e con $ \k{\up}, \k{\down} $ gli autovettori di 
+$ \hat \sigma^z = \sigma^{(3)} $, cioè 
+\begin{align*}
+  \hat \sigma^x \k{\pm} = \pm \k{\pm} \qquad \hat \sigma^z \k{\up} = \k{\up}\, , \hat \sigma^z \k{\down} = -\k{\down} \,,
+\end{align*}
+dato che l'hamiltoniana è separata nei due sistemi possiamo trovare autovettori separati e costruire la base prodotto. Gli autovettori di 
+$ \hat H_a $ sono $ \k{\pm}_a $ con autovalori $ \pm \frac{\alpha_a \hbar}2 $ pertanto gli autovettori di $ H $ sono ($ \alpha = \alpha_1 $)
+\begin{align*}
+  \hat H \k{\pm_1 \pm_2} = \hat H_1 \k{\pm_1 \pm_2} + \hat H_2 \k{\pm_1 \pm_2} = \frac\hbar2 \left( \pm_1 \alpha \mp_2 \alpha  \right) \k{\pm_1 \pm_2} 
+\end{align*}
+quindi lo spettro e le degenerazioni sono 
+\begin{align*}
+  \k{+-} &\to E = \hbar \alpha \\
+  \k{++} , \k{--} &\to E = 0 \;,\; \text{degenerazione: } 2 \\
+  \k{-+} &\to E = -\hbar \alpha\;.
+\end{align*}
+
+Si consideri il seguente protocollo dinamico: il sistema composto dai due qubits è preparato nello stato $\k{\Psi(t = 0)}$ dato dal ground state di 
+$\hat H_{\mathrm{dis}}$. Per $t > 0$, la dinamica del sistema è affidata a una nuova Hamiltoniana $\hat H_{\mathrm{cou}}$ che accoppia i due qubits, 
+data da
+\begin{equation}
+	\hat H_{\mathrm{cou}} = \beta \sum_k \hat s_1^{(k)}\, \hat s_2^{(k)}\,, \qquad \beta > 0\,.
+	\label{eq:comp18dic-Hcou}
+\end{equation}
+
+\begin{enumerate}
+	\setcounter{enumi}{1}
+	\item Scrivere l'evoluzione $\k{\Psi(t)}$ dello stato per $t > 0$ come sovrapposizione di autostati di $\hat H_{\mathrm{cou}}$.
+\end{enumerate}
+
+È utile riscrivere l'hamiltoniana che accoppia i due spin in termini dello spin totale $ \hat{\bsy{S}} = \hat{\v{s}}_1 + \hat{\v{s}}_2 $ cioè
+\begin{align*}
+  \hat{\bsy S}^2=\hat{\v s}_1^2+\hat{\v s}_2^2+2\,\hat{\v s}_1\cdot\hat{\bsy s}_2,\qquad \hat{\v s}_a^2=\frac34\hbar^2 
+  \implies \hat H_{\mathrm{cou}} = \frac{\beta}{2}\left(\hat{\v S}^2-\frac32\hbar^2\right)
+\end{align*}
+pertanto dobbiamo diagonalizzare $ \hat{\v S}^2 $, dato che il \textit{ground-state} è già scritto in termini degli autovettori di $ \hat \sigma^x $ 
+scegliamo la base $ \k{S, M} $ con $ M = s_1^x + s_2^x $. Gli autovalori di $ \hat H_{\mathrm{cou}} $ sono 
+\begin{align*}
+  S = 1 \to E_1 &= \frac{\beta \hbar^2}{4} \quad \text{degenerazione: 3 (tripletto)} \\
+  S = 0 \to E_0 &= -\frac{3\beta \hbar^2}{4} \quad \text{non degenere (singoletto)}\;;
+\end{align*}
+gli autostati comuni a $ \hat{\v S}^2 $ e $ \hat{ S}^x $ nella base $ \k{\pm} $ si ottengono dai coefficienti di Clebsch-Gordan (che sono invarianti 
+per la scelta dell'asse) come 
+\begin{align*}
+  \k{S,M} = \sum_{m_1, m_2} C^{SM}_{\frac12 \frac12 m_1 m_2} \k{m_1 m_2}
+\end{align*}
+che sono quindi 
+\begin{gather*}
+  \k{1,1} = \k{++} \; , \; \k{1,0} = \frac1{\sqrt 2} \left( \k{+-} + \k{-+} \right) \; , \; \k{1,-1} = \k{--}
+  \\
+  \k{0,0} = \frac1{\sqrt 2} \left( \k{+-} - \k{-+} \right)\;.
+\end{gather*}
+Per scrivere il ground-state in termini degli autostati dell'energia possiamo invertire le relazioni oppure riusare i coefficienti di Clebsch-Gordan 
+dato che la relazione inversa è 
+\begin{align*}
+  \k{m_1, m_2} = \sum_{S,M} C^{SM}_{\frac12 \frac12 m_1 m_2} \k{S,M} \implies \k{-+} = \frac1{\sqrt 2} \left( \k{1,0} - \k{0,0} \right)\;.
+\end{align*}
+Dallo stato iniziale $ \k{\psi(0)} = \k{-+} $ si ottiene l'evoluto come 
+\begin{align*}
+  \k{\psi(t)} &= \hat U(t) \k{\psi(0)} = e^{-i \hat H_{\mathrm{cou}} t/\hbar } \frac1{\sqrt 2} \left( \k{1,0} - \k{0,0} \right) 
+  \\
+  &= \frac1{\sqrt 2} \left( e^{-i E_1t/\hbar} \k{1,0} - e^{-i E_0 t/\hbar}\k{0,0} \right)
+  \\
+  &= \frac{e^{-i\beta\hbar t/4}}{\sqrt 2} \left( \k{1,0} - e^{i \beta \hbar t}\k{0,0} \right)
+  \\
+  &= \frac{e^{ i\beta\hbar t/4}}{\sqrt 2} \left( e^{-i \beta \hbar t/2} \k{1,0} - e^{i \beta \hbar t/2}\k{0,0} \right)\;,
+\end{align*}
+con $ \gamma = \frac{\beta \hbar}2 $ si ha che nella base prodotto l'evoluto vale 
+\begin{align*}
+  \k{\psi(t)} = {e^{ i\gamma t/2}} \left( - i \sin \left( \gamma t \right) \k{+ -} +  \cos \left( \gamma t \right)\k{-+} \right)\;.
+\end{align*}
+
+\begin{enumerate}
+  \setcounter{enumi}{2}
+	\item Determinare la dipendenza temporale dell'energia media, $\langle \Psi(t) \vert \hat H_{\mathrm{cou}} \vert \Psi(t) \rangle$, e del valore di 
+  aspettazione delle componenti dello spin di uno dei due qubits, $\langle \Psi(t) \vert \hat s_1^{(k)} \vert \Psi(t) \rangle$.
+\end{enumerate}
+
+Calcoliamo il valore d'aspettazione dell'energia nello stato evoluto $ \k{\psi(t)} $:
+\begin{align*}
+  \bk{ \psi(t) | \hat H_{\mathrm{cou}} | \psi(t) } = \frac12 \left( \bk{1,0 | \hat H_{\mathrm{cou}} | 1,0} 
+  + \bk{0,0 | \hat H_{\mathrm{cou}} | 0,0} \right) = \frac{E_1 + E_0}2 = -\frac{\beta \hbar^2}{4}\;.
+\end{align*}
+Per gli operatori di spin abbiamo 
+\begin{align*}
+  \bk{ \psi(t) | s_1^{(k)} | \psi(t) } = \sin^2 (\gamma t) \bk{+- | s_1^{(k)} | +-} &+ \cos^2 (\gamma t) \bk{-+ | s_1^{(k)} | -+} 
+  \\
+  &+ 2 \text{Re} (i \sin(\gamma t) \cos (\gamma t)\bk{+- | s_1^{(k)} | -+})
+\end{align*}
+e quindi si ottiene
+\begin{align*}
+  \bk{ \psi(t) | s_1^x | \psi(t) } &= \frac\hbar2(\sin^2(\gamma t) - \cos^2 (\gamma t) )
+  \\
+  \bk{ \psi(t) | s_1^y | \psi(t) } &= \bk{ \psi(t) | s_1^z | \psi(t) } = 0\;.
+\end{align*}
+
+\subsection*{Problema 2}
+
+Si consideri un sistema tridimensionale composto da due particelle di massa uguale $m$, che interagiscono con una forza armonica:
+\begin{equation}
+	\hat H = \frac{\hat{\bsy p}_1^2}{2m} + \frac{\hat{\bsy p}_2^2}{2m}
+	+ \frac{1}{2}\,\kappa\,(\hat{\bsy x}_2 - \hat{\bsy x}_1)^2\,.
+	\label{eq:comp18dic-H}
+\end{equation}
+
+\begin{enumerate}
+	\item Descrivere lo spettro del sistema nel sistema del centro di massa, cioè quando l'autovalore dell'impulso totale $P = p_1 + p_2$ è nullo. 
+  A questo scopo usare la base $\k{n_1, n_2, n_3}$ dove $n_i$ sono i numeri quantici associati alle oscillazioni relative lungo gli assi cartesiani.
+\end{enumerate}
+
+Semplifichiamo il problema con il cambio di coordinate canonico 
+\begin{align*}
+  \hat{\bsy X}=\frac{\hat{\bsy x}_1+\hat{\bsy x}_2}{2},\quad 
+  \hat{\bsy P}=\hat{\bsy p}_1+\hat{\bsy p}_2,\quad 
+  \hat{\bsy x}=\hat{\bsy x}_2-\hat{\bsy x}_1,\quad 
+  \hat{\bsy p}=\frac{\hat{\bsy p}_2-\hat{\bsy p}_1}{2}
+\end{align*}
+che fa disaccoppiare l'hamiltoniana in due termini che sono centro di massa e termine relativo cioè 
+\begin{align*}
+  \hat H = \frac{\bsy P^2}{2M} + \underbrace{\frac{\bsy p^2}{2\mu} + \frac12 \mu \omega^2 \bsy x^2}_{\hat H_{\text{rel}}} \;,
+  \quad M=2m,\quad \mu=\frac m2,\quad \omega=\sqrt{\frac{\kappa}{\mu}}=\sqrt{\frac{2\kappa}{m}}.
+\end{align*}
+Nel sistema del centro di massa rimane solo il termine relativo che è un oscillatore armonico tridimensionale, dunque gli autovalori sono 
+\begin{align*}
+  E_{n_1 n_2 n_3} = \hbar \omega \left( \sum_{i = 1}^3 n_i + \frac32 \right)
+\end{align*}
+con degenerazione $ \frac{(n+1) (n+2)}2 $ dove $ n = \sum_i n_i $, mentre le autofunzioni nella rappresentazione delle coordinate sono 
+\begin{align*}
+  \bk{x_1 x_2 x_3 | n_1 n_2 n_3 } = \phi_{n_1}(x_1) \phi_{n_2}(x_2) \phi_{n_3}(x_3)
+\end{align*}
+dove ogni $ \phi_{n_i}(x_i) $ risolve l'oscillatore armonico unidimensionale.
+
+\begin{enumerate}
+  \setcounter{enumi}{1}
+	\item Calcolare la probabilità che le particelle siano a una distanza $ d < \lambda $ nello stato fondamentale.
+\end{enumerate}
+
+Lo stato fondamentale è $ \k{000} $ che in rappresentazione delle coordinate è
+\begin{align*}
+  \psi_{000}(x_1,x_2,x_3) = \frac1{\left( \pi \l_\omega^2 \right)^{\frac34}} \,e^{- (x_1^2 + x_2^2 + x_3^2)/2\l_\omega^2} 
+  \quad \text{con} \quad \l_\omega^2 = \frac{\hbar}{\mu \omega}
+\end{align*}
+per cui la probabilità che la distanza fra le due particelle sia minore di $ \lambda $ si scrive come 
+\begin{align*}
+  \text{Prob} ( d < \lambda ) &= \int_{\abs{\bsy x} < \lambda} \abs{\psi_{000}(\bsy x)}^2 \,d^3x 
+  = \frac1{\left( \pi \l_\omega^2 \right)^{\frac32}}  \int_{0}^\lambda \int_{4\pi} e^{-r^2/\l_\omega^2} r^2 \,d\Omega\, dr
+  \\
+  &= \frac{4\pi}{\left( \pi \l_\omega^2 \right)^{\frac32}} \int_0^\lambda r^2 e^{-r^2 /\l_\omega^2} \,dr\;.
+\end{align*}
+
+\begin{enumerate}
+  \setcounter{enumi}{2}
+	\item Scrivere l'operatore momento angolare spaziale $\hat{\bsy L} = \hat{\bsy L}_1 + \hat{\bsy L}_2$ in termini degli operatori
+	\begin{equation}
+		\hat{\bsy x} \equiv \hat{\bsy x}_2 - \hat{\bsy x}_1\,, \qquad
+		\hat{\bsy p} = \frac{\hat{\bsy p}_2 - \hat{\bsy p}_1}{2}\,,
+		\label{eq:comp18dic-xp}
+	\end{equation}
+	e dimostrare che $\hat{\bsy L}$ è conservato. Descrivere lo spettro e la degenerazione degli stati più bassi (sino a due valori diversi 
+  dell'energia dal basso) usando la base $\k{n, \ell, m}$, dove $n = n_1 + n_2 + n_3$ è il numero quantico associato all'Hamiltoniana, $\ell, m$ sono 
+  i numeri quantici associati al momento angolare spaziale $\hat{\bsy L}^2, \hat L^z$. Scrivere la relazione tra gli stati delle basi 
+  $\k{n, \ell, m}$ e $\k{n_1, n_2, n_3}$ per $n = 0$ e $n = 1$.
+\end{enumerate}
+
+Conviene invertire il cambio di coordinate fatto nel primo punto quindi 
+\begin{align*}
+  \bsy x_{1,2} = \bsy X \mp \frac{\bsy x}2 \qquad \bsy p_{1,2} = \frac{\bsy P}2 \mp {\bsy p} 
+\end{align*}
+e quindi il momento angolare diventa 
+\begin{align*}
+  L_i &= \eps_{ijk} (x_1^j p_1^k + x_2^j p_2^k) = \eps_{ijk} \left[ \left( X^j - \frac{x^j}2 \right) \left( \frac{P^k}2 - p^k \right)
+  + \left( X^j + \frac{x^j}2 \right) \left( \frac{P^k}2 + p^k \right) \right]
+  \\
+  &= \eps_{ijk} \left( X^jP^k + x^j p^k \right) \implies \bsy L = \bsy{ X \times P} + \bsy{ x \times p} = \bsy L_{cm} + \bsy L_{rel}
+\end{align*}
+e nel sistema del centro di massa rimane solo il termine relativo $ \bsy L_{rel} = \bsy{\l} $. Per mostrare che è conservato basta mostrare che 
+$ [\l_i, H] = 0 $, per farlo dobbiamo calcolare i commutatori 
+\begin{align*}
+  [\l_i, x_m] &= \eps_{ijk} [x_jp_k, x_m] = -i \hbar \eps_{ijk} x_j \delta_{km} = -i\hbar \eps_{ijm} x_j
+  \\
+  [\l_i, p_m] &= \eps_{ijk} [x_jp_k, p_m] =  i \hbar \eps_{ijk} p_k \delta_{jm} =  i\hbar \eps_{imk} p_k
+\end{align*}
+e pertanto 
+\begin{align*}
+  [\l_i, x_m x_m] &= -i \hbar \eps_{ijm} x_m x_j - i \hbar \eps_{ijm} x_j x_m = 0
+  \\
+  [\l_i, p_m p_m] &=  i \hbar \eps_{imk} p_m p_k + i \hbar \eps_{imk} p_k p_m = 0
+\end{align*}
+dunque il momento angolare commuta con l'hamiltoniana ed è quindi conservato. I due livelli energetici più bassi sono 
+\begin{align*}
+  &\k{000} \to E = \frac{3\hbar \omega}2
+  \\
+  \k{100}, &\k{010}, \k{001} \to E = \frac{5\hbar \omega}2 \quad \text{degenerazione: 3}\;,
+\end{align*}
+da adesso indichiamo con il pedice $ {}_l $ la base $ \k{n\l m} $ e con il pedice $ {}_c $ la base $ \k{n_1n_2n_3}_c $. Il ground-state in entrambe le 
+basi coincide perché deve essere isotropo quindi 
+\begin{align*}
+  \k{000}_l = \k{000}_c\;,
+\end{align*}
+per quanto riguarda il secondo livello energetico ogni stato nella base $ \k{n_1 n_2 n_3}_c $ è proporzionale a quale coordinata ha il valore di energia 
+a 1, per intenderci 
+\begin{align*}
+  \k{100}_c \propto x_1 e^{-(x_1^2 + x_2^2 + x_3^2)/2\l_\omega^2}
+\end{align*}
+quindi con il passaggio alle coordinate sferiche 
+\begin{align*}
+  x &= r \sin\theta\cos\phi           \implies x \propto Y_1^{-1} - Y_1^1
+  \\
+  y &= r \sin\theta\sin\phi           \implies y \propto i( Y_1^{-1} + Y_1^1)
+  \\
+  z &= r \cos\theta\phantom{\sin\phi} \implies z \propto Y_1^0
+\end{align*}
+per trovare il cambio di base basta imporre la normalizzazione degli stati cioè
+\begin{align*}
+  \k{100}_c &= \frac{\k{1,1,-1}_l - \k{1,1,1}_l}{\sqrt2}
+  \\
+  \k{010}_c &= \frac{i(\k{1,1,-1}_l + \k{1,1,1}_l)}{\sqrt2}
+  \\
+  \k{001}_c &= \k{1,1,0}_l\;.
+\end{align*}
+
+\appendix
+
+\input{Appendice_Clebsch-Gordan.tex}
+\input{Appendice_Funzioni_Speciali.tex}
 
 \end{document}

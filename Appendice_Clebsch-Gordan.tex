@@ -1,0 +1,170 @@
+% ======================================================================
+%  Appendice: coefficienti di Clebsch-Gordan
+%  Uso:  \appendix  ...  \input{Appendice_Clebsch-Gordan}
+%  Richiede solo:  \usepackage{amsmath}  \usepackage{tikz}
+%  Le macro \CG... sono definite dentro la figura: fuori non esistono.
+% ======================================================================
+\chapter{Clebsch-Gordan}
+\label{app:clebsch-gordan}
+
+\begin{figure}[!htbp]
+% ---- dimensioni: larghezza e altezza di una cella, corpo dei numeri ----
+\def\CGu{21pt}%
+\def\CGv{9.9pt}%
+\def\CGcorpo{\fontsize{8}{8}\selectfont}%
+% ---- macro ----
+% segno meno piu' corto, per non far toccare i numeri di celle vicine
+\begingroup\lccode`\~=`\-\lowercase{\endgroup\def~}{\hbox{\textendash}}%
+\def\CGcella#1#2{\hbox to #1\dimexpr\CGu\relax{\hss
+  \vrule height .76\dimexpr\CGv\relax depth .24\dimexpr\CGv\relax width 0pt
+  $\mathcode`\-="8000 #2$\hss}}%
+\def\CGrighe#1#2{\vbox{\CGcorpo\offinterlineskip\let\\\cr\halign{#1\cr#2\crcr}}}%
+\def\CGcolonne#1#2{\CGrighe{&\CGcella{#1}{##}}{#2}}%
+% \CGtabella{x}{y}{titolo}: nuova tabella, con l'angolo dei coefficienti in (x,y)
+\def\CGtabella#1#2#3{%
+  \def\CGx{#1}\def\CGy{#2}%
+  \node[inner sep=0pt] at (\CGx-1,\CGy-1)
+    {\hbox to 2\dimexpr\CGu\relax{\hss$#3$\hskip 2pt plus 1fil}};}%
+% \CGblocco{righe}{colonne}{largh. colonna}{J \\ M}{m1 & m2 & coefficienti \\ ...}
+% I blocchi successivi si dispongono a scala da soli.
+\def\CGblocco#1#2#3#4#5{%
+  \pgfmathsetmacro\CGw{#2*#3}%
+  \draw (\CGx,\CGy) -- ++(-2,0) -- ++(0,#1) -- ++(2+\CGw,0) -- ++(0,-#1-2) -- ++(-\CGw,0) -- cycle;
+  \draw[dashed] (\CGx,\CGy) -- ++(\CGw,0) (\CGx,\CGy) -- ++(0,#1);
+  \node[inner sep=0pt,anchor=north west] at (\CGx,\CGy-2)
+    {\CGcolonne{#3}{#4}};
+  \node[inner sep=0pt,anchor=north west] at (\CGx-2,\CGy)
+    {\CGrighe{\CGcella{1}{##}&\CGcella{1}{##}&&\CGcella{#3}{##}}{#5}};
+  \pgfmathsetmacro\CGx{\CGx+\CGw}\pgfmathsetmacro\CGy{\CGy+#1}}%
+% ---- figura ----
+\makebox[\textwidth][c]{%
+\begin{tikzpicture}[x=\CGu,y=-\CGv,line width=.4pt]
+  % ---- legenda ----
+  \draw (8,0) -- ++(-2,0) -- ++(0,3.5) -- ++(4.5,0) -- ++(0,-5.5) -- ++(-2.5,0) -- cycle;
+  \draw[dashed] (8,0) -- ++(2.5,0) (8,0) -- ++(0,3.5);
+  \node at (7,-1) {$j_1 \times j_2$};
+  \node[inner sep=0pt,anchor=north west] at (8,-2)
+    {\CGcolonne{.8333}{J & J & \cdots \\ M & M & \cdots}};
+  \node[inner sep=0pt,anchor=north west] at (6,0)
+    {\CGcolonne{1}{m_1 & m_2 \\ m_1 & m_2}};
+  \node at (6.5,2.65) {\CGcorpo$\vdots$};
+  \node at (7.5,2.65) {\CGcorpo$\vdots$};
+  \node at (9.25,1.75) {\CGcorpo Coefficienti};
+  % ---- 2 x 1/2 ----
+  \CGtabella{2}{5}{2 \times 1/2}
+  \CGblocco{1}{1}{1}{5/2 \\ 5/2}{%
+        2 &   1/2 &     1}
+  \CGblocco{2}{2}{1}{5/2 & 3/2 \\ 3/2 & 3/2}{%
+        2 &  -1/2 &   1/5 &   4/5 \\
+        1 &   1/2 &   4/5 &  -1/5}
+  \CGblocco{2}{2}{1}{5/2 & 3/2 \\ 1/2 & 1/2}{%
+        1 &  -1/2 &   2/5 &   3/5 \\
+        0 &   1/2 &   3/5 &  -2/5}
+  \CGblocco{2}{2}{1}{5/2 & 3/2 \\ -1/2 & -1/2}{%
+        0 &  -1/2 &   3/5 &   2/5 \\
+       -1 &   1/2 &   2/5 &  -3/5}
+  \CGblocco{2}{2}{1}{5/2 & 3/2 \\ -3/2 & -3/2}{%
+       -1 &  -1/2 &   4/5 &   1/5 \\
+       -2 &   1/2 &   1/5 &  -4/5}
+  \CGblocco{1}{1}{1}{5/2 \\ -5/2}{%
+       -2 &  -1/2 &     1}
+  % ---- 3/2 x 1/2 ----
+  \CGtabella{13}{7}{3/2 \times 1/2}
+  \CGblocco{1}{1}{1}{2 \\ 2}{%
+      3/2 &   1/2 &     1}
+  \CGblocco{2}{2}{1}{2 & 1 \\ 1 & 1}{%
+      3/2 &  -1/2 &   1/4 &   3/4 \\
+      1/2 &   1/2 &   3/4 &  -1/4}
+  \CGblocco{2}{2}{1}{2 & 1 \\ 0 & 0}{%
+      1/2 &  -1/2 &   1/2 &   1/2 \\
+     -1/2 &   1/2 &   1/2 &  -1/2}
+  \CGblocco{2}{2}{1}{2 & 1 \\ -1 & -1}{%
+     -1/2 &  -1/2 &   3/4 &   1/4 \\
+     -3/2 &   1/2 &   1/4 &  -3/4}
+  \CGblocco{1}{1}{1}{2 \\ -2}{%
+     -3/2 &  -1/2 &     1}
+  % ---- 1/2 x 1/2 ----
+  \CGtabella{2}{14.5}{1/2 \times 1/2}
+  \CGblocco{1}{1}{1}{1 \\ 1}{%
+      1/2 &   1/2 &     1}
+  \CGblocco{2}{2}{1}{1 & 0 \\ 0 & 0}{%
+      1/2 &  -1/2 &   1/2 &   1/2 \\
+     -1/2 &   1/2 &   1/2 &  -1/2}
+  \CGblocco{1}{1}{1}{1 \\ -1}{%
+     -1/2 &  -1/2 &     1}
+  % ---- 1 x 1/2 ----
+  \CGtabella{15}{17.5}{1 \times 1/2}
+  \CGblocco{1}{1}{1}{3/2 \\ 3/2}{%
+        1 &   1/2 &     1}
+  \CGblocco{2}{2}{1}{3/2 & 1/2 \\ 1/2 & 1/2}{%
+        1 &  -1/2 &   1/3 &   2/3 \\
+        0 &   1/2 &   2/3 &  -1/3}
+  \CGblocco{2}{2}{1}{3/2 & 1/2 \\ -1/2 & -1/2}{%
+        0 &  -1/2 &   2/3 &   1/3 \\
+       -1 &   1/2 &   1/3 &  -2/3}
+  \CGblocco{1}{1}{1}{3/2 \\ -3/2}{%
+       -1 &  -1/2 &     1}
+  % ---- 3/2 x 1 ----
+  \CGtabella{8}{20.5}{3/2 \times 1}
+  \CGblocco{1}{1}{1}{5/2 \\ 5/2}{%
+      3/2 &     1 &     1}
+  \CGblocco{2}{2}{1}{5/2 & 3/2 \\ 3/2 & 3/2}{%
+      3/2 &     0 &   2/5 &   3/5 \\
+      1/2 &     1 &   3/5 &  -2/5}
+  \CGblocco{3}{3}{1.1667}{5/2 & 3/2 & 1/2 \\ 1/2 & 1/2 & 1/2}{%
+      3/2 &    -1 &  1/10 &   2/5 &   1/2 \\
+      1/2 &     0 &   3/5 &  1/15 &  -1/3 \\
+     -1/2 &     1 &  3/10 & -8/15 &   1/6}
+  \CGblocco{3}{3}{1.1667}{5/2 & 3/2 & 1/2 \\ -1/2 & -1/2 & -1/2}{%
+      1/2 &    -1 &  3/10 &  8/15 &   1/6 \\
+     -1/2 &     0 &   3/5 & -1/15 &  -1/3 \\
+     -3/2 &     1 &  1/10 &  -2/5 &   1/2}
+  \CGblocco{2}{2}{1}{5/2 & 3/2 \\ -3/2 & -3/2}{%
+     -1/2 &    -1 &   3/5 &   2/5 \\
+     -3/2 &     0 &   2/5 &  -3/5}
+  \CGblocco{1}{1}{1}{5/2 \\ -5/2}{%
+     -3/2 &    -1 &     1}
+  % ---- 2 x 1 ----
+  \CGtabella{2}{24.5}{2 \times 1}
+  \CGblocco{1}{1}{1}{3 \\ 3}{%
+        2 &     1 &     1}
+  \CGblocco{2}{2}{1}{3 & 2 \\ 2 & 2}{%
+        2 &     0 &   1/3 &   2/3 \\
+        1 &     1 &   2/3 &  -1/3}
+  \CGblocco{3}{3}{1.1667}{3 & 2 & 1 \\ 1 & 1 & 1}{%
+        2 &    -1 &  1/15 &   1/3 &   3/5 \\
+        1 &     0 &  8/15 &   1/6 & -3/10 \\
+        0 &     1 &   2/5 &  -1/2 &  1/10}
+  \CGblocco{3}{3}{1.0833}{3 & 2 & 1 \\ 0 & 0 & 0}{%
+        1 &    -1 &   1/5 &   1/2 &  3/10 \\
+        0 &     0 &   3/5 &     0 &  -2/5 \\
+       -1 &     1 &   1/5 &  -1/2 &  3/10}
+  \CGblocco{3}{3}{1.1667}{3 & 2 & 1 \\ -1 & -1 & -1}{%
+        0 &    -1 &   2/5 &   1/2 &  1/10 \\
+       -1 &     0 &  8/15 &  -1/6 & -3/10 \\
+       -2 &     1 &  1/15 &  -1/3 &   3/5}
+  \CGblocco{2}{2}{1}{3 & 2 \\ -2 & -2}{%
+       -1 &    -1 &   2/3 &   1/3 \\
+       -2 &     0 &   1/3 &  -2/3}
+  \CGblocco{1}{1}{1}{3 \\ -3}{%
+       -2 &    -1 &     1}
+  % ---- 1 x 1 ----
+  \CGtabella{2}{33.5}{1 \times 1}
+  \CGblocco{1}{1}{1}{2 \\ 2}{%
+        1 &     1 &     1}
+  \CGblocco{2}{2}{1}{2 & 1 \\ 1 & 1}{%
+        1 &     0 &   1/2 &   1/2 \\
+        0 &     1 &   1/2 &  -1/2}
+  \CGblocco{3}{3}{1}{2 & 1 & 0 \\ 0 & 0 & 0}{%
+        1 &    -1 &   1/6 &   1/2 &   1/3 \\
+        0 &     0 &   2/3 &     0 &  -1/3 \\
+       -1 &     1 &   1/6 &  -1/2 &   1/3}
+  \CGblocco{2}{2}{1}{2 & 1 \\ -1 & -1}{%
+        0 &    -1 &   1/2 &   1/2 \\
+       -1 &     0 &   1/2 &  -1/2}
+  \CGblocco{1}{1}{1}{2 \\ -2}{%
+       -1 &    -1 &     1}
+\end{tikzpicture}}
+\caption[Coefficienti di Clebsch-Gordan]{Coefficienti di Clebsch-Gordan. Su ogni coefficiente deve essere posto un segno di radice quadrata, lasciando l'eventuale segno~$-$ all'esterno. Per esempio, $-1/3$ significa $-\sqrt{1/3}$.}
+\label{fig:clebsch-gordan}
+\end{figure}

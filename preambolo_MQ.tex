@@ -358,16 +358,18 @@ patterns
 }
 
 % --- \tilde{} ---
-\newcommand{\ti}[1]{
-  \tilde{#1}
-}
+\newcommand{\ti}[1]{ \tilde{#1} }
 
 % --- Hilbert ---
 \let\H\relax
-\DeclareMathOperator{\H}{
-  \mathcal{H}
-}
+\DeclareMathOperator{\H}{ \mathcal{H} }
 
+% --- freccia sù / giù  ---
+\newcommand{\up}{ \!\uparrow\, }
+\newcommand{\down}{ \!\downarrow\, }
+
+% --- boldsymbol  ---
+\newcommand{\bsy}[1]{ \boldsymbol{#1} }
 
 
 % =================== Scambi ===================
