@@ -6,6 +6,8 @@ Le fonti principali sono le lezioni del corso e L. E. Ballentine, *Quantum Mecha
 
 Il PDF compilato si trova in [`build/`](build/).
 
+**[Apri il PDF](build/MQ.pdf)**
+
 ## Contenuti
 
 1. **Prerequisiti matematici**
